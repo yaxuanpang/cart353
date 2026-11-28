@@ -72,7 +72,7 @@ function syncTreesWithWood() {
 }
 
 function drawAxeMove() {
-    if (showAxe && mouseIsPressed && showForest) {
+    if (showAxe && mouseIsPressed && showForest && !isSleeping) {
         let t = 0;
         t = constrain((millis() - axeTimer) / 1000, 0, 1);
 

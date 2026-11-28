@@ -2,6 +2,9 @@ let showBucket = false;
 let bucketY = -120;
 let bucketSpeed = 0;
 
+let waitEvaporateTimer = 0;
+let evaporated = false;
+
 function drawBucket(x, y, s) {
     push();
     noStroke();
@@ -27,12 +30,12 @@ function drawBucket(x, y, s) {
 }
 
 function bucketDip() {
-    if (showBucket && bucketSpeed === 0) {
-        bucketSpeed = 3;
+    if (showBucket && bucketSpeed === 0 && !isSleeping) {
+        bucketSpeed = 5;
     }
     bucketY += bucketSpeed;
     if (bucketY >= 30) {
-        bucketSpeed = -3;
+        bucketSpeed = -5;
     }
 
     if (bucketY <= -120) {
@@ -46,8 +49,18 @@ function bucketDip() {
     drawBucket(width / 4 + 225, bucketY, 0.8);
 }
 
+function waterEvaporating() {
+    if (showBucket || waterCollected <= 0) {
+        waitEvaporateTimer = millis();
+    }
+    else if (millis() - waitEvaporateTimer > 7000) {
+        waterCollected -= 1;
+        waitEvaporateTimer = millis();
+    }
+}
+
 function waterKeyPressed() {
-    if (showBeach && keyCode === 87) {
+    if (showBeach && keyCode === 87 && !isSleeping) {
         showBucket = true;
     }
 }

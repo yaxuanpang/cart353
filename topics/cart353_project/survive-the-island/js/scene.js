@@ -10,25 +10,30 @@ let forestCharged = false;
 
 
 function setup() {
-    createCanvas(1500, 750);
-    angleMode(DEGREES);
-    frameRate(30);
+    createCanvas(1500, 750); //canvas size
+    angleMode(DEGREES); //angle is in degrees
+    frameRate(30); //frame rate
+
+    //setup from camp, beach and forest
     campSetup();
     beachSetup();
     forestSetup();
 }
 
 function draw() {
-    //console.log(frameRate());
-    // in draw(), once per frame
-    jessicaGive();
-    kevinGive();
-    jessicaPotTaken();
-    kevinPotTaken();
-    drawDayCycle();
+    jessicaGive(); //jessica contribution to pot
+    kevinGive(); //kevin contribution to pot
+    jessicaPotTaken(); //jessica taking from pot
+    kevinPotTaken(); //jessica taking from pot
+    drawDayCycle(); //day cycle
+    playerSleeping(); //sleep and awake cycle
+    waterEvaporating(); //water from waterCollected evaporates
+
+    //island overview
     if (showIsland) {
         islandDraw();
-        if (nightTime) {
+        //dark view because it is night
+        if (nightTime || showNight || showPostNight) {
             noStroke();
             fill(0, 0, 0, 150);
             rect(0, 0, width, height);
@@ -37,16 +42,39 @@ function draw() {
             beachArrowDraw();
             forestArrowDraw();
         }
+        //slighlty orange view because it is sunrise and sunset
+        if (showSunset || showSunrise) {
+            noStroke();
+            fill(250, 161, 45, 30);
+            rect(0, 0, width, height);
+
+            campArrowDraw();
+            beachArrowDraw();
+            forestArrowDraw();
+        }
+
+        //slightly darker than the day -> transition between day and night
+        if (showDusk || showDawn) {
+            fill(0, 0, 0, 70);
+            rect(0, 0, width, height);
+
+            campArrowDraw();
+            beachArrowDraw();
+            forestArrowDraw();
+        }
     }
+
+    //camp
     if (showCamp) {
         campDraw();
+        //dark view because it is night
         if (nightTime) {
-            drawFog();
+            drawFog(); //fog creates distance
             noStroke();
             fill(0, 0, 0, 170);
             rect(0, 0, width, height);
-            drawSunlight1()
-            if (showFire) {
+            drawSunlight1() //moon light
+            if (showFire) { //fire glows in the dark
                 floorGlow(width / 2 + 20, height - 190);
                 drawFire(width / 2 + 20, height - 200);
                 drawCampfire(width / 2 + 20, height - 195);
@@ -54,8 +82,9 @@ function draw() {
             }
             drawMenu();
         }
+        //orange view because it is sunset
         if (showSunset) {
-            drawFog();
+            drawFog(); //orange fog
             noStroke();
             fill(250, 133, 45, 10);
             rect(0, 0, width, height);
@@ -67,9 +96,12 @@ function draw() {
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
         }
+
+        //slightly darker than the day
         if (showDusk) {
             drawFog();
             noStroke();
+            //light orange and dark fog
             fill(247, 95, 25, 30);
             rect(0, 0, width, height);
             fill(0, 0, 0, 70);
@@ -82,6 +114,7 @@ function draw() {
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
         }
+        //also nighttime but no moonlight yet
         if (showNight) {
             drawFog();
             noStroke();
@@ -97,6 +130,7 @@ function draw() {
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
         }
+        //darker than dusk but lighter than night -> almost daytime
         if (showPostNight) {
             drawFog();
             noStroke();
@@ -112,6 +146,7 @@ function draw() {
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
         }
+        //darker than nightime but not completely daytime yet
         if (showDawn) {
             drawFog();
             noStroke();
@@ -128,11 +163,15 @@ function draw() {
             }
         }
     }
+
+    //beach
     if (showBeach) {
-        beachDark = nightTime;
+        beachDark = nightTime; //beachDark is nighttime
         beachDraw();
-        if (!beachCharged && goldCoins >= 10) {
-            //goldCoins -= 10;
+        if (!beachCharged && goldCoins >= 10) { //player is charged 10 coins to travel there while awake
+            // if (!isSleeping) {
+            //     goldCoins -= 10;
+            // }
             beachCharged = true;
         }
         if (nightTime) {
@@ -140,7 +179,7 @@ function draw() {
             fill(0, 0, 0, 200);
             rect(0, 0, width, height);
 
-            fishGlowDraw();
+            fishGlowDraw(); //green and orange fishes glow in the dark
             sunBeam1();
             drawMenu();
         }
@@ -193,17 +232,22 @@ function draw() {
             drawMenu();
         }
         if (showBucket) {
-            bucketDip();
+            bucketDip(); //bucket collecting water
         }
     }
     if (!showBeach) {
+        //if player does not have enough coins to travel here,
+        //they cannot leave camp
         beachCharged = false;
     }
 
+    //forest
     if (showForest) {
         forestDraw();
-        if (!forestCharged && goldCoins >= 30) {
-            //goldCoins -= 30;
+        if (!forestCharged && goldCoins >= 30) { //player is charged 30 coins to travel here
+            // if (!isSleeping) {
+            //     goldCoins -= 30;
+            // }
             forestCharged = true;
         }
         forestDark = nightTime;
@@ -249,17 +293,25 @@ function draw() {
         }
     }
     if (!showForest) {
+        //if player does not have enough coins to travel here,
+        //they cannot leave camp
         forestCharged = false;
     }
 }
 
+//mousePressed functions
 function mousePressed() {
+    //control over opening and closing the menus
     menuMousePressed();
+    //the 3 arrows to camp, beach and forest only works while
+    //the island overview is showing
     if (showIsland) {
         campMousePressed();
         beachMousePressed();
         forestMousePressed();
     }
+    // if the island button in the menu is true and clicked, the player is shown
+    // the island overview
     else if (!showIsland && showIslandButton) {
         if (dist(mouseX, mouseY, width / 2 + 20, 695) < 50) {
             showIsland = true;
@@ -269,6 +321,7 @@ function mousePressed() {
         }
     }
 
+    //camp -> fire, house and pot arrows
     if (showCamp) {
         houseMousePressed();
         fireMousePressed();
@@ -276,12 +329,14 @@ function mousePressed() {
     }
 }
 
+//keyPressed functions
 function keyPressed() {
-    menuKeyPressed();
-    waterKeyPressed();
-    jessicaKeyPressed();
-    kevinKeyPressed();
-    tradeKeyPressed();
+    menuKeyPressed(); //control over opening and closing the menus
+    waterKeyPressed(); //collecting water
+    jessicaKeyPressed(); //jessica trade
+    kevinKeyPressed(); //kevin trade
+    tradeKeyPressed(); //trading options
+
     if (keyCode === 32) { // island
         showIsland = true;
         showCamp = false;
@@ -304,6 +359,8 @@ function keyPressed() {
             showForest = false;
         }
         else if (goldCoins <= 0) {
+            // if player does not have enough coins to travel,
+            //player can only toggle between camp and island overview
             if (showCamp) {
                 showBeach = false;
                 showIsland = false;
@@ -328,6 +385,8 @@ function keyPressed() {
             showBeach = false;
         }
         else if (goldCoins <= 29) {
+            // if player does not have enough coins to travel,
+            //player can only toggle between camp and island overview
             if (showCamp) {
                 showBeach = false;
                 showIsland = false;

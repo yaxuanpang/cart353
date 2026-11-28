@@ -29,3 +29,11 @@ function drawHouse() {
     drawLog(1170, 320, 200, 50, 0);
     pop();
 }
+
+function houseClickArea() {
+    push();
+    noStroke();
+    fill(255, 255, 255, 10);
+    rect(1120, 226, 265, 269);
+    pop();
+}

@@ -13,7 +13,7 @@ let waterCollected = 0;
 
 
 let fishTaken = 0;
-let woodTaken = 20;
+let woodTaken = 0;
 let waterTaken = 0;
 
 let showInstruction = false;
@@ -107,8 +107,14 @@ function drawGoldCoinsMenu(menu) {
     push();
     if (showGoldCoinsMenu) {
         strokeWeight(3);
-        stroke(181, 110, 24);
-        fill(181, 110, 24, 200);
+        if (isSleeping) {
+            stroke(181, 110, 24, 100);
+            fill(181, 110, 24, 50);
+        }
+        else {
+            stroke(181, 110, 24);
+            fill(181, 110, 24, 200);
+        }
         rect(menu.x, menu.y, menu.w, menu.h, menu.cornerRadius);
         noFill();
         noStroke();
@@ -122,8 +128,14 @@ function drawGoldCoinsMenu(menu) {
 
     }
     else if (showGoldCoinsMenu === false) {
-        stroke(181, 110, 24);
-        fill(181, 110, 24, 200);
+        if (isSleeping) {
+            stroke(181, 110, 24, 100);
+            fill(181, 110, 24, 50);
+        }
+        else {
+            stroke(181, 110, 24);
+            fill(181, 110, 24, 200);
+        }
         strokeWeight(3);
         rect(1448, 523, 50, 60, goldCoinsMenu.closeButton.cornerRadius);
 
@@ -137,8 +149,14 @@ function drawResourceCollectedMenu(menu) {
     push();
     if (showCollectedResourcesMenu) {
         strokeWeight(3);
-        stroke(181, 110, 24);
-        fill(181, 110, 24, 200);
+        if (isSleeping) {
+            stroke(181, 110, 24, 100);
+            fill(181, 110, 24, 50);
+        }
+        else {
+            stroke(181, 110, 24);
+            fill(181, 110, 24, 200);
+        }
         rect(menu.x, menu.y, menu.w, menu.h, menu.cornerRadius);
 
         strokeWeight(3);
@@ -168,8 +186,14 @@ function drawResourceCollectedMenu(menu) {
     }
 
     else if (showCollectedResourcesMenu === false) {
-        stroke(181, 110, 24);
-        fill(181, 110, 24, 200);
+        if (isSleeping) {
+            stroke(181, 110, 24, 100);
+            fill(181, 110, 24, 50);
+        }
+        else {
+            stroke(181, 110, 24);
+            fill(181, 110, 24, 200);
+        }
         strokeWeight(3);
         rect(collectedResourcesMenu.openButton.x, collectedResourcesMenu.openButton.y, collectedResourcesMenu.openButton.w, collectedResourcesMenu.openButton.h, collectedResourcesMenu.openButton.cornerRadius);
         noStroke();
@@ -186,8 +210,14 @@ function drawMainResourceMenu(menu) {
     push();
     if (showMainResourceMenu) {
         strokeWeight(3);
-        stroke(181, 110, 24);
-        fill(181, 110, 24, 200);
+        if (isSleeping) {
+            stroke(181, 110, 24, 100);
+            fill(181, 110, 24, 50);
+        }
+        else {
+            stroke(181, 110, 24);
+            fill(181, 110, 24, 200);
+        }
         rect(menu.x, menu.y, menu.w, menu.h, menu.cornerRadius);
         rect(mainResourceMenu.x + mainResourceMenu.w / 2, 560, 40, 30, 3);
 
@@ -221,8 +251,14 @@ function drawMainResourceMenu(menu) {
         showIslandButton = true;
     }
     else if (!showMainResourceMenu) {
-        stroke(181, 110, 24);
-        fill(181, 110, 24, 200);
+        if (isSleeping) {
+            stroke(181, 110, 24, 100);
+            fill(181, 110, 24, 50);
+        }
+        else {
+            stroke(181, 110, 24);
+            fill(181, 110, 24, 200);
+        }
         strokeWeight(3);
         rect(mainResourceMenu.x + mainResourceMenu.w / 2, 717, 40, 30, 3);
         noStroke();
@@ -241,8 +277,14 @@ function drawNetMenu(netMenu) {
     if (showBeach) {
         if (showNetMenu) {
             strokeWeight(3);
-            stroke(181, 110, 24);
-            fill(181, 110, 24, 200);
+            if (isSleeping) {
+                stroke(181, 110, 24, 100);
+                fill(181, 110, 24, 50);
+            }
+            else {
+                stroke(181, 110, 24);
+                fill(181, 110, 24, 200);
+            }
             rect(netMenu.x, netMenu.y, netMenu.w, netMenu.h, netMenu.cornerRadius);
             rect(netMenu.closeButton.x, netMenu.closeButton.y, netMenu.closeButton.w, netMenu.closeButton.h, netMenu.closeButton.cornerRadius);
 
@@ -261,8 +303,14 @@ function drawNetMenu(netMenu) {
         }
         else if (!showNetMenu) {
             strokeWeight(3);
-            stroke(181, 110, 24);
-            fill(181, 110, 24, 200);
+            if (isSleeping) {
+                stroke(181, 110, 24, 100);
+                fill(181, 110, 24, 50);
+            }
+            else {
+                stroke(181, 110, 24);
+                fill(181, 110, 24, 200);
+            }
             rect(netMenu.openButton.x, netMenu.openButton.y, netMenu.openButton.w, netMenu.openButton.h, netMenu.openButton.cornerRadius);
 
             textSize(18);

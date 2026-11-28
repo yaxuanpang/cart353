@@ -33,6 +33,10 @@ function campBackgroundDraw() {
     houseArrowDraw();
     if (showHouse) {
         drawHouse();
+        houseClickArea();
+    }
+    if (sleepArrow && !isSleeping) {
+        sleepSign();
     }
 
     drawSunlight1();

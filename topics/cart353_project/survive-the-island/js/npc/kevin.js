@@ -5,7 +5,7 @@ let kevinTakenWater = false;
 let showKevinTakenSign = false;
 let kevinSignShown = false;
 
-let kevinDelay = 5000 + Math.random() * 5000;
+let kevinDelay = 0;
 
 let kevinPanicking = false;
 
@@ -14,8 +14,9 @@ let kevinTookWood = 0;
 let kevinTookWater = 0;
 let kevinCoins = 160;
 
-
 let kevinTimer = 0;
+
+let kevinSleeping = false;
 
 function kevinPanic() {
     if (kevinTookFish <= 10 || kevinTookWood <= 3 || kevinTookWater <= 15) {

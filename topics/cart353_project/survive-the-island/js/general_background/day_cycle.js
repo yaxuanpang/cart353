@@ -29,6 +29,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = false;
+        kevinSleeping = false;
         if (millis() - noonTimer > 15000) {
             state = 'AFTERNOON'
             afternoonTimer = millis();
@@ -45,6 +48,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = false;
+        kevinSleeping = false;
         if (millis() - afternoonTimer > 15000) {
             state = 'SUNSET'
             sunsetTimer = millis();
@@ -62,6 +68,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = false;
+        kevinSleeping = false;
         if (millis() - sunsetTimer > 15000) {
             state = 'DUSK'
             duskTimer = millis();
@@ -78,6 +87,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = false;
+        kevinSleeping = false;
         if (millis() - duskTimer > 15000) {
             state = 'NIGHT'
             nightTimer = millis();
@@ -94,6 +106,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = true;
+        kevinSleeping = false;
         if (millis() - nightTimer > 15000) {
             state = 'MIDNIGHT'
             midnightTimer = millis();
@@ -110,6 +125,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = true;
+        kevinSleeping = true;
         if (millis() - midnightTimer > 15000) {
             state = 'POSTNIGHT'
             postNightTimer = millis();
@@ -126,6 +144,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = true;
+        kevinSleeping = true;
         if (millis() - postNightTimer > 15000) {
             state = 'DAWN'
             dawnTimer = millis();
@@ -146,6 +167,9 @@ function drawDayCycle() {
         showDawn = true;
         showSunrise = false;
         showMorning = false;
+
+        jessicaSleeping = false;
+        kevinSleeping = true;
         if (millis() - dawnTimer > 15000) {
             state = 'SUNRISE'
             sunriseTimer = millis();
@@ -162,6 +186,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = true;
         showMorning = false;
+
+        jessicaSleeping = false;
+        kevinSleeping = false;
         if (millis() - sunriseTimer > 15000) {
             state = 'MORNING'
             morningTimer = millis();
@@ -178,6 +205,9 @@ function drawDayCycle() {
         showDawn = false;
         showSunrise = false;
         showMorning = true;
+
+        jessicaSleeping = false;
+        kevinSleeping = false;
         if (millis() - morningTimer > 15000) {
             state = 'NOON'
             noonTimer = millis();

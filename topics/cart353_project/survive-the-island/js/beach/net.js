@@ -104,7 +104,7 @@ function drawNetBag(x, y, s) {
 }
 
 function purchaseNet() {
-    if (netLeftCount === 0 && !bagPlaced) {
+    if (netLeftCount === 0 && !bagPlaced && !isSleeping) {
         otherPurchaseButton(1385, 230, 0.6)
         drawFireWood(964, 111, 0.45)
 
@@ -117,11 +117,11 @@ function purchaseNet() {
 }
 
 function netMousePressed() {
-    if (showBeach && showNetMenu && bagPlaced && fishingClickCount === 1) {
+    if (showBeach && showNetMenu && bagPlaced && fishingClickCount === 1 && !isSleeping) {
         catchFish();
     }
 
-    if (showBeach && showNetMenu && mouseX <= 1497 && mouseX >= 1367 && mouseY <= 330 && mouseY >= 130) {
+    if (showBeach && showNetMenu && mouseX <= 1497 && mouseX >= 1367 && mouseY <= 330 && mouseY >= 130 && !isSleeping) {
 
         if (!bagPlaced) {
             bagPlaced = true;

@@ -1,6 +1,12 @@
 let showHouseArrowSign = false;
 let showPayHouseSign = false;
 let showHouse = false;
+let sleepArrow = false;
+let isSleeping = false;
+let sleepStarted = false;
+
+let sleepTimer = 0;
+let sleepingTime = 0;
 
 function houseArrowDraw() {
     houseArrow();
@@ -49,7 +55,7 @@ function houseArrowSign() {
     text("=", 123, 38);
     text("20x   ", 113, 60);
     drawFireWood(83, -8, 0.45);
-    textSize(12);
+
     pop();
 }
 
@@ -92,6 +98,39 @@ function payHouseSign() {
     pop();
 }
 
+function sleepSign() {
+    push();
+    noStroke();
+    translate(1200, 175);
+    fill(255, 71, 10);
+    rect(0, 0, 90, 35, 8);
+    triangle(40, 35, 50, 35, 45, 45);
+    textAlign(CENTER, CENTER);
+    fill(255);
+    textSize(15);
+    text("sleep", 45, 18);
+    pop();
+}
+
+function playerSleeping() {
+    if (isSleeping) {
+        if (!sleepStarted) {
+            sleepStarted = true;
+            sleepTimer = millis();
+            sleepingTime = random(15000, 60000);
+        }
+        if (millis() - sleepTimer > sleepingTime) {
+            if (!showCamp) {
+                showCamp = true;
+                showBeach = false;
+                showForest = false;
+            }
+            isSleeping = false;
+            sleepStarted = false;
+        }
+    }
+}
+
 function houseMousePressed() {
     if (showCamp) {
         let houseArrowCX = width / 2 + 400 + (120);
@@ -112,5 +151,35 @@ function houseMousePressed() {
             return;
         }
         showPayHouseSign = clickedHouseArrow;
+
+        if (showHouse) {
+            let clickedHouse =
+                mouseX >= 1120 &&
+                mouseX <= 1385 &&
+                mouseY >= 226 &&
+                mouseY <= 495;
+
+            if (clickedHouse) {
+                if (!sleepArrow) {
+                    sleepArrow = true;
+                }
+                else {
+                    sleepArrow = false;
+                }
+            }
+
+            if (sleepArrow) {
+                let clickSleepArrow =
+                    mouseX >= 1200 &&
+                    mouseX <= 1290 &&
+                    mouseY >= 175 &&
+                    mouseY <= 210;
+
+                if (clickSleepArrow) {
+                    isSleeping = true;
+                    console.log("player is sleeping");
+                }
+            }
+        }
     }
 }

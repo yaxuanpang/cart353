@@ -5,7 +5,7 @@ let jessicaTakenWater = false;
 let showJessicaTakenSign = false;
 let jessicaSignShown = false;
 
-let jessicaDelay = 5000 + Math.random() * 5000;
+let jessicaDelay = 0;
 
 let jessicaPanicking = false;
 
@@ -15,6 +15,8 @@ let jessicaTookWater = 0;
 let jessicaCoins = 160;
 
 let jessicaTimer = 0;
+
+let jessicaSleeping = false;
 
 function jessicaPanic() {
     if (jessicaTookFish <= 5 || jessicaTookWood <= 9 || jessicaTookWater <= 12) {

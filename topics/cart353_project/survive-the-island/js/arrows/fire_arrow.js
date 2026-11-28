@@ -6,10 +6,10 @@ let firePurchased = false;
 function fireArrowDraw() {
     fireArrow();
     hoveringFire();
-    if (showFireArrowSign) {
+    if (showFireArrowSign && !isSleeping) {
         fireArrowSign();
     }
-    if (showPayFireSign) {
+    if (showPayFireSign && !isSleeping) {
         payFireSign();
     }
 }
@@ -92,7 +92,7 @@ function payFireSign() {
 }
 
 function fireMousePressed() {
-    if (showCamp) {
+    if (showCamp && !isSleeping) {
         let fireArrowCX = width / 2 - 100 + 120;
         let fireArrowCY = height / 2 + 60 + 100;
 

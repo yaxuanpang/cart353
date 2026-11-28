@@ -11,22 +11,22 @@ function potArrowDraw() {
     potArrow();
     hoveringPot();
     potCollection();
-    if (showPotArrowSign) {
+    if (showPotArrowSign && !isSleeping) {
         potArrowSign();
     }
-    if (showPutInPotSign && !showTakeOutPercentSign) {
+    if (showPutInPotSign && !showTakeOutPercentSign && !isSleeping) {
         putInPotSign();
     }
-    if (showTakeOutPotSign && !showTakeOutPercentSign) {
+    if (showTakeOutPotSign && !showTakeOutPercentSign && !isSleeping) {
         takeOutPotSign();
     }
-    if (showTakeOutPercentSign) {
+    if (showTakeOutPercentSign && !isSleeping) {
         drawCancelSign();
         drawTakeOutSign30();
         drawTakeOutSign50();
         drawTakeOutSign100();
     }
-    if (potCollected && showPotArrowSign) {
+    if (potCollected && showPotArrowSign && !isSleeping) {
         potArrowSign();
     }
 }
@@ -142,7 +142,7 @@ function potMousePressed() {
 
         clickedPot = dist(mouseX, mouseY, potArrowCX, potArrowCY) < 10;
 
-        if (potCollected) {
+        if (potCollected && !isSleeping) {
             putInPot = height / 2 - 240;
             takeOutPot = height / 2 - 300;
         }
@@ -194,7 +194,7 @@ function potMousePressed() {
             mouseY <= 240;
 
 
-        if (showPutInPotSign && clickedPutInPotButton) {
+        if (showPutInPotSign && clickedPutInPotButton && !isSleeping) {
             if (fishCollected >= 1 || woodCollected >= 1 || waterCollected >= 1) {
                 showPutInPotSign = false;
                 showTakeOutPotSign = false;
@@ -258,7 +258,7 @@ function potMousePressed() {
             showTakeOutPercentSign = false;
         }
 
-        if (clickedPot) {
+        if (clickedPot && !isSleeping) {
             showTakeOutPrecentSign = false;
             showPutInPotSign = true;
             showTakeOutPotSign = true;
@@ -339,9 +339,6 @@ function drawCancelSign() {
     push();
     if (showTakeOutPercentSign && potCollected) {
         translate(735, 35);
-    }
-    else {
-        translate(735, 105);
     }
     noStroke();
     fill(255, 71, 10);
