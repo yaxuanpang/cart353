@@ -44,6 +44,8 @@ class Colony {
         this.butterflies = [];
         this.maxButterflies = 60;
         this.reducedWave1 = false;
+        this.reducedWave2 = false;
+        this.reducedWave3 = false;
     }
 
     run() {
@@ -75,7 +77,7 @@ class Colony {
             }
         }
 
-        if (totalWoodCount >= 24) { // half the trees in the front row in wood = 6 trees
+        if (treesChopped >= 12) { // 12 trees are chopped down
 
             for (let i = this.butterflies.length - 1; i >= 0; i--) {
 
@@ -85,6 +87,30 @@ class Colony {
                 }
             }
             this.reducedWave1 = true;
+        }
+
+        if (treesChopped >= 18) { // 18 trees are chopped down
+
+            for (let i = this.butterflies.length - 1; i >= 0; i--) {
+
+                if (random() < 0.7 && !this.reducedWave2) {
+
+                    this.butterflies.splice(i, 1);
+                }
+            }
+            this.reducedWave2 = true;
+        }
+
+        if (treesChopped >= 24) { // 24 trees are chopped down
+
+            for (let i = this.butterflies.length - 1; i >= 0; i--) {
+
+                if (random() < 0.9 && !this.reducedWave3) {
+
+                    this.butterflies.splice(i, 1);
+                }
+            }
+            this.reducedWave3 = true;
         }
     }
 

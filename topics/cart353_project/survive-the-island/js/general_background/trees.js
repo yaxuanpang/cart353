@@ -1,5 +1,3 @@
-let showWind = false;
-
 function drawFurthestPalmTree(t) {
     push();
     translate(t.x, 100);   // origin = base of the trunk (the sand covers it)

@@ -8,7 +8,7 @@ let showIslandButton = true;
 
 let goldCoins = 120;
 let fishCollected = 0;
-let woodCollected = 0;
+let woodCollected = 48;
 let waterCollected = 0;
 
 
@@ -17,6 +17,9 @@ let woodTaken = 0;
 let waterTaken = 0;
 
 let showInstruction = false;
+
+let fishCooked = false;
+let waterFiltered = false;
 
 const collectedResourcesMenu = {
     x: 3,
@@ -234,11 +237,26 @@ function drawMainResourceMenu(menu) {
         fill(255);
         text("^", mainResourceMenu.x + mainResourceMenu.w / 2 + 20, 586);
 
-        drawFishIcon(menu.x + 950, menu.y + 50, 0.9, 0);
+        if (fishCooked) {
+            drawCookedFishIcon(menu.x + 950, menu.y + 50, 0.9, 0);
+        }
+        else {
+            drawFishIcon(menu.x + 950, menu.y + 50, 0.9, 0);
+        }
         drawLog(menu.x + 1160, menu.y + 55, 60, 20, 0); //furthest back
         drawLog(menu.x + 1155, menu.y + 45, 60, 20, 0); // top
         drawLog(menu.x + 1150, menu.y + 55, 60, 20, 0); // front
-        drawWaterIcon(menu.x + 1355, menu.y + 55, 0.8);
+
+        if (waterFiltered) {
+            drawFiteredWaterIcon(menu.x + 1355, menu.y + 55, 0.8);
+        }
+        else {
+            drawWaterIcon(menu.x + 1355, menu.y + 55, 0.8);
+        }
+
+        if (fishCooked) {
+            drawCookedFishIcon(menu.x + 950, menu.y + 50, 0.9, 0)
+        }
 
         textSize(25);
         fill(255);

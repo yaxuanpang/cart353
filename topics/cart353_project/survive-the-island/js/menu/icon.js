@@ -35,12 +35,40 @@ function drawFishIcon(x, y, s, r) {
     pop();
 }
 
+function drawCookedFishIcon(x, y, s, r) {
+    push();
+    translate(x, y);
+    scale(s);
+    rotate(r);
+    noStroke();
+    fill(110, 51, 5);
+    ellipse(10, 0, 50, 20);
+    triangle(-15, 0, -35, -10, -25, 0);
+    triangle(-15, 0, -35, 10, -25, 0);
+    pop();
+}
+
 function drawWaterIcon(x, y, s) {
     push();
     translate(x, y);
     scale(s);
     noStroke();
     fill(102, 202, 242);
+    ellipse(0, 0, 43, 43);
+    triangle(0, -40, -21, -5, 21, -5);
+
+    fill(255, 255, 255, 170);
+    ellipse(-12, 5, 7, 15);
+    ellipse(-10, -8, 5, 5);
+    pop();
+}
+
+function drawFilteredWaterIcon(x, y, s) {
+    push();
+    translate(x, y);
+    scale(s);
+    noStroke();
+    fill(173, 221, 240);
     ellipse(0, 0, 43, 43);
     triangle(0, -40, -21, -5, 21, -5);
 

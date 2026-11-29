@@ -10,9 +10,13 @@ function beachBackgroundDraw() {
     drawBeachPalmTrees();
     drawBeach();
     drawBeachFront();
-    sunBeam2();
+    if (showSunny) {
+        sunBeam2();
+    }
     oceanDraw();
-    sunBeam1();
+    if (showSunny) {
+        sunBeam1();
+    }
     drawSun();
 
 }

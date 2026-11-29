@@ -19,13 +19,19 @@ function campBackgroundDraw() {
     background(255);
     drawCampSky();
     drawBackPalmTrees();
-    drawSunlight4();
+    if (showSunny) {
+        drawSunlight4();
+    }
     drawMidPalmTrees();
     drawBackSand();
-    drawSunlight3();
+    if (showSunny) {
+        drawSunlight3();
+    }
     drawFrontPalmTrees();
     drawMidSand();
-    drawSunlight2();
+    if (showSunny) {
+        drawSunlight2();
+    }
     drawPalmTrees();
     drawSand();
 
@@ -39,7 +45,9 @@ function campBackgroundDraw() {
         sleepSign();
     }
 
-    drawSunlight1();
+    if (showSunny) {
+        drawSunlight1();
+    }
     potArrowDraw();
 
     if (firePurchased && woodTaken >= 0) {

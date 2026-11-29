@@ -26,6 +26,7 @@ function draw() {
     jessicaPotTaken(); //jessica taking from pot
     kevinPotTaken(); //jessica taking from pot
     drawDayCycle(); //day cycle
+    weatherCycle(); //weather cycle
     playerSleeping(); //sleep and awake cycle
     waterEvaporating(); //water from waterCollected evaporates
 
@@ -38,9 +39,9 @@ function draw() {
             fill(0, 0, 0, 150);
             rect(0, 0, width, height);
 
-            campArrowDraw();
-            beachArrowDraw();
-            forestArrowDraw();
+            campArrowDraw(); // arrow to go to camp
+            beachArrowDraw(); // arrow to go to the beach
+            forestArrowDraw(); // arrow to go to the forest
         }
         //slighlty orange view because it is sunrise and sunset
         if (showSunset || showSunrise) {
@@ -106,13 +107,13 @@ function draw() {
             rect(0, 0, width, height);
             fill(0, 0, 0, 70);
             rect(0, 0, width, height);
-            drawMenu();
             if (showFire) {
                 floorGlow(width / 2 + 20, height - 190);
                 drawFire(width / 2 + 20, height - 200);
                 drawCampfire(width / 2 + 20, height - 195);
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
+            drawMenu();
         }
         //also nighttime but no moonlight yet
         if (showNight) {
@@ -122,13 +123,13 @@ function draw() {
             rect(0, 0, width, height);
             fill(0, 0, 0, 170);
             rect(0, 0, width, height);
-            drawMenu();
             if (showFire) {
                 floorGlow(width / 2 + 20, height - 190);
                 drawFire(width / 2 + 20, height - 200);
                 drawCampfire(width / 2 + 20, height - 195);
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
+            drawMenu();
         }
         //darker than dusk but lighter than night -> almost daytime
         if (showPostNight) {
@@ -138,13 +139,13 @@ function draw() {
             rect(0, 0, width, height);
             fill(0, 0, 0, 170);
             rect(0, 0, width, height);
-            drawMenu();
             if (showFire) {
                 floorGlow(width / 2 + 20, height - 190);
                 drawFire(width / 2 + 20, height - 200);
                 drawCampfire(width / 2 + 20, height - 195);
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
+            drawMenu();
         }
         //darker than nightime but not completely daytime yet
         if (showDawn) {
@@ -154,13 +155,13 @@ function draw() {
             rect(0, 0, width, height);
             fill(0, 0, 0, 70);
             rect(0, 0, width, height);
-            drawMenu();
             if (showFire) {
                 floorGlow(width / 2 + 20, height - 190);
                 drawFire(width / 2 + 20, height - 200);
                 drawCampfire(width / 2 + 20, height - 195);
                 fireGlow(width / 2 + 20, height / 2 + 100);
             }
+            drawMenu();
         }
     }
 

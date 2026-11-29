@@ -38,6 +38,9 @@ class Swarm {
     constructor() {
         this.fireflies = [];
         this.maxFireflies = 100;
+        this.reduced1 = false;
+        this.reduced2 = false;
+        this.reduced3 = false;
     }
 
     run() {
@@ -67,6 +70,42 @@ class Swarm {
             if (f.age >= life) {
                 this.fireflies.splice(i, 1);
             }
+        }
+
+        if (treesChopped >= 12) { // 12 trees are chopped down
+
+            for (let i = this.fireflies.length - 1; i >= 0; i--) {
+
+                if (random() < 0.5 && !this.reduced1) {
+
+                    this.butterflies.splice(i, 1);
+                }
+            }
+            this.reduced1 = true;
+        }
+
+        if (treesChopped >= 18) { // 18 trees are chopped down
+
+            for (let i = this.fireflies.length - 1; i >= 0; i--) {
+
+                if (random() < 0.7 && !this.reduced2) {
+
+                    this.fireflies.splice(i, 1);
+                }
+            }
+            this.reduced2 = true;
+        }
+
+        if (treesChopped >= 24) { // 24 trees are chopped down
+
+            for (let i = this.fireflies.length - 1; i >= 0; i--) {
+
+                if (random() < 0.9 && !this.reduced3) {
+
+                    this.fireflies.splice(i, 1);
+                }
+            }
+            this.reduced3 = true;
         }
     }
 
