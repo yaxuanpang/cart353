@@ -59,7 +59,7 @@ const beachSunriseBottomSky = {
 const beachMorningSky = {
     topR: 85, topG: 173, topB: 250,
     botR: 179, botG: 244, botB: 255,
-    height: 90
+    height: 100
 };
 
 const beachCloudySky = {

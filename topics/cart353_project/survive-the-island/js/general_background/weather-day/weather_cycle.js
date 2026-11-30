@@ -1,10 +1,9 @@
 let showSunny = false;
 let showWind = false;
-let showStormy = false;
 let showRain = false;
 let showCloudy = false;
 
-let weatherState = 'SUNNY';
+let weatherState;
 let weatherDay = -1; //day the weather was last rolled
 
 // chance for each day: day 0, 1, 2, 3, 4, and day 5
@@ -16,10 +15,12 @@ let rainTimer = 0;// when the rainy weather began
 let startDelay = 0; //how long it stays only cloudy before the rain starts
 let stopDelay = 0;// how long the rain lasts
 
+let isRaining = false;
+let rainAgain = false;
+
 function weatherCycle() {
     showSunny = false;
     showWind = false;
-    showStormy = false;
     showRain = false;
     showCloudy = false;
 
@@ -31,9 +32,22 @@ function weatherCycle() {
     }
     else if (weatherState === 'RAIN') {
         showCloudy = true;
-        let t = millis() - rainTimer; // time since the rainy weather began
-        if (t > startDelay && t < startDelay + stopDelay) {
-            showRain = true; // rains from startDelay until startDelay + stopDelay
+
+        if (!isRaining) {
+            if (rainAgain && millis() - rainTimer > startDelay) {
+                isRaining = true;
+                rainTimer = millis();
+                stopDelay = random(15000, 30000);
+            }
+        }
+        else {
+            showRain = true;
+            if (millis() - rainTimer > stopDelay) {
+                isRaining = false;
+                rainTimer = millis();
+                startDelay = random(3000, 10000);
+                rainAgain = random(1) < 0.5;
+            }
         }
     }
     else if (weatherState === 'WINDY') {
@@ -63,5 +77,7 @@ function dailyWeather() {
         rainTimer = millis();
         startDelay = random(3000, 10000);
         stopDelay = random(5000, 30000);
+        isRaining = false;
+        rainAgain = true;
     }
 }

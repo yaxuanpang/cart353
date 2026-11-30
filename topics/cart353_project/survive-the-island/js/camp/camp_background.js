@@ -54,21 +54,23 @@ function campBackgroundDraw() {
     }
     potArrowDraw();
 
-    if (firePurchased && woodTaken >= 0) {
-        if (millis() - fireTimer > 30000) { // 30 seconds for testing
-            firePurchased = false;   // 5 minutes passed, fire goes out
+    if (firePurchased) {
+        let fireLife = 30000; // fire lasts 30 seconds normally
+        if (showRain || showWind) {
+            fireLife = 10000; // fire lasts 10 seconds in wind or rain
+        }
+
+        if (millis() - fireTimer > fireLife) {
+            firePurchased = false;
             checkFireRepurchase++;
             showFire = false;
             flames = [];
         }
-
-        else {
-            if (showFire) {
-                floorGlow(width / 2 + 20, height - 190);
-                drawFire(width / 2 + 20, height - 200);
-                drawCampfire(width / 2 + 20, height - 195);
-                fireGlow(width / 2 + 20, height / 2 + 100);
-            }
+        else if (showFire) {
+            floorGlow(width / 2 + 20, height - 190);
+            drawFire(width / 2 + 20, height - 200);
+            drawCampfire(width / 2 + 20, height - 195);
+            fireGlow(width / 2 + 20, height / 2 + 100);
         }
     }
     else {
@@ -81,6 +83,9 @@ function campBackgroundDraw() {
         ellipse(width / 2 + 20, height - 195 + 22, 150, 30);
         drawBurntCampfire(width / 2 + 20, height - 195);
     }
+
+    cookingFood();
+    filterDrink();
 
     if (showJessicaTakenSign) {
         jessicaTakenSign();

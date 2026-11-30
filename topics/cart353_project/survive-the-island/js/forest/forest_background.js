@@ -62,8 +62,10 @@ function forestBackgroundDraw() {
     drawFrontPalmTrees6();
     drawFrontSand();
     drawFrontGrass();
-    if (showNoon || showAfternoon || showSunset || showDawn || showSunrise || showMorning) {
-        butterflyDraw();
+    if (showNoon || showAfternoon || showSunset || showDawn || showSunrise || showMorning || showDusk) {
+        if (showCloudy || showSunny) {
+            butterflyDraw();
+        }
     }
 
     if (showRain) {

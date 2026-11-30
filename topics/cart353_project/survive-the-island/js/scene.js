@@ -1,7 +1,7 @@
 let showIsland = false;
-let showCamp = false;
+let showCamp = true;
 let showBeach = false;
-let showForest = true;
+let showForest = false;
 
 let startTime = 0;
 
@@ -28,8 +28,8 @@ function draw() {
     jessicaPotTaken(); //jessica taking from pot
     kevinPotTaken(); //jessica taking from pot
     drawDayCycle(); //day cycle
-    weatherCycle(); //weather cycle
     dailyWeather(); //daily weather
+    weatherCycle(); //weather cycle
     playerSleeping(); //sleep and awake cycle
     waterEvaporating(); //water from waterCollected evaporates
 
@@ -179,9 +179,9 @@ function draw() {
         beachDark = nightTime; //beachDark is nighttime
         beachDraw();
         if (!beachCharged && goldCoins >= 10) { //player is charged 10 coins to travel there while awake
-            // if (!isSleeping) {
-            //     goldCoins -= 10;
-            // }
+            if (!isSleeping) {
+                goldCoins -= 10;
+            }
             beachCharged = true;
         }
         if (showCloudy || showRain) {
@@ -264,9 +264,9 @@ function draw() {
     if (showForest) {
         forestDraw();
         if (!forestCharged && goldCoins >= 30) { //player is charged 30 coins to travel here
-            // if (!isSleeping) {
-            //     goldCoins -= 30;
-            // }
+            if (!isSleeping) {
+                goldCoins -= 30;
+            }
             forestCharged = true;
         }
         if (showCloudy || showRain) {
@@ -279,7 +279,9 @@ function draw() {
             noStroke();
             fill(0, 0, 0, 130);
             rect(0, 0, width, height);
-            fireflyDraw();
+            if (showCloudy || showSunny) {
+                fireflyDraw();
+            }
             drawMenu();
         }
         if (showSunset && !showCloudy && !showRain) {
@@ -294,7 +296,9 @@ function draw() {
             rect(0, 0, width, height);
             fill(0, 0, 0, 70);
             rect(0, 0, width, height);
-            fireflyDraw();
+            if (showCloudy || showSunny) {
+                fireflyDraw();
+            }
             drawMenu();
         }
         if (showNight || showPostNight) {
@@ -302,7 +306,9 @@ function draw() {
             noStroke();
             fill(0, 0, 0, 100);
             rect(0, 0, width, height);
-            fireflyDraw();
+            if (showCloudy || showSunny) {
+                fireflyDraw();
+            }
             drawMenu();
         }
         if (showDawn) {
@@ -349,6 +355,7 @@ function mousePressed() {
         houseMousePressed();
         fireMousePressed();
         potMousePressed();
+        cookingMousePressed();
     }
 }
 

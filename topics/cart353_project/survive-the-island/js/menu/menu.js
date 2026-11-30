@@ -12,9 +12,9 @@ let woodCollected = 0;
 let waterCollected = 0;
 
 
-let fishTaken = 0;
-let woodTaken = 0;
-let waterTaken = 0;
+let fishTaken = 20;
+let woodTaken = 30;
+let waterTaken = 20;
 
 let showInstruction = false;
 
@@ -248,7 +248,7 @@ function drawMainResourceMenu(menu) {
         drawLog(menu.x + 1150, menu.y + 55, 60, 20, 0); // front
 
         if (waterFiltered) {
-            drawFiteredWaterIcon(menu.x + 1355, menu.y + 55, 0.8);
+            drawFilteredWaterIcon(menu.x + 1355, menu.y + 55, 0.8);
         }
         else {
             drawWaterIcon(menu.x + 1355, menu.y + 55, 0.8);
