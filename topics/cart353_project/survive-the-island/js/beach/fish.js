@@ -140,35 +140,35 @@ class Boid {
         this.r = map(g[0], 0, 1, 7, 20);
         this.maxspeed = map(g[1], 0, 1, 2.2, 3.8) * this.depth;
         this.opacity = map(g[2], 0, 1, 70, 230);
-        this.bodyColor = g[3] < 0.98;
+        this.bodyColor = g[3] < 0.98; //98% of fishes start off as blue
         let lifeBonus = map(g[4], 0, 1, 0.7, 1.3) * map(g[1], 0, 1, 1.2, 0.8);
 
-        this.alleles = [true, true];
+        this.alleles = [true, true]; //fish alleles (true, true = blue), (true, false = blue) and (false, false = green)
         this.updateColor();
 
         this.maxforce = 0.05;
         this.phase = random(360);
-        this.minY = 250;
-        this.maxY = 750;
-        this.adultR = this.r;
-        this.maturityAge = random(600, 900);
-        this.lifespan = random(3600, 5400) * lifeBonus;
-        this.lifespan2 = random(4500, 6300) * lifeBonus;
-        this.babyLifespan = random(450, this.maturityAge);
+        this.minY = 250; //highest they can go
+        this.maxY = 750; //lowest they can go
+        this.adultR = this.r; //adult size 
+        this.maturityAge = random(600, 900); //age fishes reach maturity
+        this.lifespan = random(3600, 5400) * lifeBonus; //lifespan of blue fishes
+        this.lifespan2 = random(4500, 6300) * lifeBonus; //lifespan of green and orange fishes
+        this.babyLifespan = random(450, this.maturityAge); //lifespan on baby fishes
         this.age = random(this.maturityAge, this.maturityAge + 600); // age of fish at the start
-        this.cooldown = 0;
-        this.diesYoung = false;
+        this.cooldown = 0; //reproduction cooldown
+        this.diesYoung = false; //young fishes die before reaching maturity
     }
 
     updateColor() {
-        if (this.dna.genes[3] >= 0.95) {
+        if (this.dna.genes[3] >= 0.95) { //if gene 3 is above or equal to 0.95 the fish becomes orange
             this.colorFish = 3;
         }
         else if (!this.alleles[0] && !this.alleles[1]) { // color2 only when they have both alleles
             this.colorFish = 2;
         }
         else {
-            this.colorFish = 1;
+            this.colorFish = 1; //blue fishes
         }
 
         this.bodyColor = (this.colorFish === 1);

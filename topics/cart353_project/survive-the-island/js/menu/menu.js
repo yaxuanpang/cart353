@@ -8,7 +8,7 @@ let showIslandButton = true;
 
 let goldCoins = 120;
 let fishCollected = 0;
-let woodCollected = 48;
+let woodCollected = 0;
 let waterCollected = 0;
 
 

@@ -306,8 +306,8 @@ class Salmon {
 
         range = 50;
 
-        // the fewer fish = faster reproduction
-        if (population < 5) {
+        // fewer fish = faster reproduction
+        if (population < 7) {
             if (this.bodyColor2) {
                 chance = 0.05;      // 5% per frame
                 range = 100;

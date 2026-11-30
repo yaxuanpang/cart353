@@ -25,7 +25,7 @@ function drawFurthestPalmTree(t) {
         let angle = map(i, 0, t.fronds - 1, -175, -5);
         if (showWind) {
             let gust = noise(frameCount * 0.03 + t.x * 0.005);
-            angle -= 15 + gust * gust * 40;
+            angle -= 10 + gust * gust * 40;
             angle += sin(frameCount * 12 + i * 50) * 15;
         }
         else {
@@ -63,7 +63,7 @@ function drawClosestPalmTree(t) {
         let angle = map(i, 0, t.fronds - 1, -175, -5);
         if (showWind) {
             let gust = noise(frameCount * 0.03 + t.x * 0.005);
-            angle -= 15 + gust * gust * 40;
+            angle -= 10 + gust * gust * 40;
             angle += sin(frameCount * 12 + i * 50) * 15;
         }
         else {
@@ -102,7 +102,7 @@ function drawCloserPalmTree(t) {
         let angle = map(i, 0, t.fronds - 1, -175, -5);
         if (showWind) {
             let gust = noise(frameCount * 0.03 + t.x * 0.005);
-            angle -= 15 + gust * gust * 40;
+            angle -= 10 + gust * gust * 40;
             angle += sin(frameCount * 12 + i * 50) * 15;
         }
         else {
@@ -139,8 +139,8 @@ function drawPalmTree(t) {
     for (let i = 0; i < t.fronds; i++) {
         let angle = map(i, 0, t.fronds - 1, -175, -5);
         if (showWind) {
-            let gust = noise(frameCount * 0.03 + t.x * 0.005);
-            angle -= 15 + gust * gust * 40;
+            let gust = noise(frameCount * 0.03 + t.x * 0.03);
+            angle -= 10 + gust * gust * 30;
             angle += sin(frameCount * 12 + i * 50) * 15;
         }
         else {

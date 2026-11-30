@@ -142,3 +142,33 @@ function drawStomachIcon(x, y, s) {
 
     pop();
 }
+
+function drawCloud(x, y, s) {
+    push();
+    noStroke();
+    translate(x, y);
+    scale(s);
+    fill(200);
+    ellipse(530, 300, 60, 40);
+    ellipse(520, 260, 60, 60);
+    ellipse(570, 280, 70, 70);
+    ellipse(480, 290, 60, 60);
+    ellipse(450, 300, 40, 40);
+    ellipse(610, 300, 40, 40);
+    pop();
+}
+
+function drawLightCloud(x, y, s) {
+    push();
+    noStroke();
+    translate(x, y);
+    scale(s);
+    fill(255);
+    ellipse(530, 300, 60, 40);
+    ellipse(520, 260, 60, 60);
+    ellipse(570, 280, 70, 70);
+    ellipse(480, 290, 60, 60);
+    ellipse(450, 300, 40, 40);
+    ellipse(610, 300, 40, 40);
+    pop();
+}

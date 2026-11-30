@@ -1,7 +1,7 @@
 let showIsland = false;
-let showCamp = true;
+let showCamp = false;
 let showBeach = false;
-let showForest = false;
+let showForest = true;
 
 let startTime = 0;
 
@@ -18,6 +18,8 @@ function setup() {
     campSetup();
     beachSetup();
     forestSetup();
+
+    rainSetup();
 }
 
 function draw() {
@@ -27,6 +29,7 @@ function draw() {
     kevinPotTaken(); //jessica taking from pot
     drawDayCycle(); //day cycle
     weatherCycle(); //weather cycle
+    dailyWeather(); //daily weather
     playerSleeping(); //sleep and awake cycle
     waterEvaporating(); //water from waterCollected evaporates
 
@@ -68,13 +71,19 @@ function draw() {
     //camp
     if (showCamp) {
         campDraw();
+        if (showCloudy || showRain) {
+            fill(10, 10, 10, 70);
+            rect(0, 0, width, height);
+        }
         //dark view because it is night
         if (nightTime) {
             drawFog(); //fog creates distance
             noStroke();
             fill(0, 0, 0, 170);
             rect(0, 0, width, height);
-            drawSunlight1() //moon light
+            if (showSunny || showWind) {
+                drawSunlight1() //moon light
+            }
             if (showFire) { //fire glows in the dark
                 floorGlow(width / 2 + 20, height - 190);
                 drawFire(width / 2 + 20, height - 200);
@@ -84,7 +93,7 @@ function draw() {
             drawMenu();
         }
         //orange view because it is sunset
-        if (showSunset) {
+        if (showSunset && !showCloudy && !showRain) {
             drawFog(); //orange fog
             noStroke();
             fill(250, 133, 45, 10);
@@ -175,16 +184,23 @@ function draw() {
             // }
             beachCharged = true;
         }
+        if (showCloudy || showRain) {
+            fill(10, 10, 10, 70);
+            rect(0, 0, width, height);
+        }
+
         if (nightTime) {
             noStroke();
             fill(0, 0, 0, 200);
             rect(0, 0, width, height);
 
             fishGlowDraw(); //green and orange fishes glow in the dark
-            sunBeam1();
+            if (showSunny || showWind) {
+                sunBeam1();
+            }
             drawMenu();
         }
-        if (showSunset) {
+        if (showSunset && !showCloudy && !showRain) {
             noStroke();
             fill(250, 133, 45, 60);
             rect(0, 0, width, height);
@@ -202,17 +218,19 @@ function draw() {
             noStroke();
             fill(0, 0, 0, 170);
             rect(0, 0, width, height);
-            //moon
-            noStroke();
-            fill(255);
-            circle(width / 2 + 20, 50, 40);
-            circle(width / 2 + 20, 50, 40);
-            fill(255, 255, 255, 70);
-            circle(width / 2 + 20, 50, 65);
-            circle(width / 2 + 20, 50, 50);
-            fill(255, 255, 255, 50);
-            circle(width / 2 + 20, 50, 80);
-            sunBeam0001();
+            if (showSunny || showWind) {
+                //moon
+                noStroke();
+                fill(255);
+                circle(width / 2 + 20, 50, 40);
+                circle(width / 2 + 20, 50, 40);
+                fill(255, 255, 255, 70);
+                circle(width / 2 + 20, 50, 65);
+                circle(width / 2 + 20, 50, 50);
+                fill(255, 255, 255, 50);
+                circle(width / 2 + 20, 50, 80);
+                sunBeam0001();
+            }
             fishGlowDraw();
             drawMenu();
         }
@@ -251,6 +269,10 @@ function draw() {
             // }
             forestCharged = true;
         }
+        if (showCloudy || showRain) {
+            fill(10, 10, 10, 70);
+            rect(0, 0, width, height);
+        }
         forestDark = nightTime;
         if (nightTime) {
             drawFog();
@@ -260,7 +282,7 @@ function draw() {
             fireflyDraw();
             drawMenu();
         }
-        if (showSunset) {
+        if (showSunset && !showCloudy && !showRain) {
             noStroke();
             fill(250, 133, 45, 10);
             rect(0, 0, width, height);

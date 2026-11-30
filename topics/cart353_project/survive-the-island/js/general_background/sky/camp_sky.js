@@ -1,15 +1,3 @@
-let showNoon = false;
-let showAfternoon = false;
-let showSunset = false;
-let showDusk = false;
-let showNight = false;
-let showPostNight = false;
-let nightTime = false;
-let showDawn = false;
-let showSunrise = false;
-let showMorning = false;
-
-
 const campNoonSky = {
     topR: 5, topG: 170, topB: 247,
     botR: 120, botG: 230, botB: 255,
@@ -71,6 +59,12 @@ const campSunriseBottomSky = {
 const campMorningSky = {
     topR: 85, topG: 173, topB: 250,
     botR: 120, botG: 230, botB: 255,
+    height: 400
+};
+
+const campCloudySky = {
+    topR: 138, topG: 137, topB: 136,
+    botR: 230, botG: 230, botB: 230,
     height: 400
 };
 
@@ -176,6 +170,34 @@ function drawCampSky() {
             stroke(lerpColor(c1, c2, t));
             line(0, y, width, y);
         }
+    }
+
+    if (showCloudy || showRain) {
+        let c1 = color(campCloudySky.topR, campCloudySky.topG, campCloudySky.topB);
+        let c2 = color(campCloudySky.botR, campCloudySky.botG, campCloudySky.botB);
+        for (let y = 0; y < campCloudySky.height; y++) {
+            let t = y / campCloudySky.height;
+            stroke(lerpColor(c1, c2, t));
+            line(0, y, width, y);
+        }
+
+        drawCloud(-100, -230, 1);
+        drawCloud(520, -230, 0.8);
+        drawCloud(-230, -250, 1);
+        drawCloud(-300, -220, 1);
+        drawCloud(230, -250, 1);
+        drawCloud(300, -220, 1);
+        drawCloud(60, -280, 1);
+        drawCloud(600, -220, 1);
+        drawCloud(520, -250, 1);
+        drawCloud(720, -270, 1);
+
+        drawLightCloud(110, -125, 0.5);
+        drawLightCloud(30, -200, 0.8);
+        drawLightCloud(250, -230, 0.8);
+        drawLightCloud(580, -125, 0.5);
+        drawLightCloud(770, -180, 0.7);
+
     }
     pop();
 }

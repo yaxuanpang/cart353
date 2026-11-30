@@ -59,6 +59,12 @@ const beachSunriseBottomSky = {
 const beachMorningSky = {
     topR: 85, topG: 173, topB: 250,
     botR: 179, botG: 244, botB: 255,
+    height: 90
+};
+
+const beachCloudySky = {
+    topR: 138, topG: 137, topB: 136,
+    botR: 230, botG: 230, botB: 230,
     height: 100
 };
 
@@ -161,6 +167,34 @@ function drawBeachSky() {
             stroke(lerpColor(c3, c4, t));
             line(0, y, width, y);
         }
+    }
+
+    if (showCloudy || showRain) {
+        let c1 = color(beachCloudySky.topR, beachCloudySky.topG, beachCloudySky.topB);
+        let c2 = color(beachCloudySky.botR, beachCloudySky.botG, beachCloudySky.botB);
+        for (let y = 0; y < beachCloudySky.height; y++) {
+            let t = y / beachCloudySky.height;
+            stroke(lerpColor(c1, c2, t));
+            line(0, y, width, y);
+        }
+
+        drawCloud(-100, -230, 1);
+        drawCloud(520, -230, 0.8);
+        drawCloud(-230, -250, 1);
+        drawCloud(-300, -220, 1);
+        drawCloud(230, -250, 1);
+        drawCloud(300, -220, 1);
+        drawCloud(60, -280, 1);
+        drawCloud(600, -220, 1);
+        drawCloud(520, -250, 1);
+        drawCloud(720, -270, 1);
+
+        drawLightCloud(110, -125, 0.5);
+        drawLightCloud(30, -200, 0.8);
+        drawLightCloud(250, -230, 0.8);
+        drawLightCloud(580, -125, 0.5);
+        drawLightCloud(770, -180, 0.7);
+
     }
     pop();
 }

@@ -19,21 +19,25 @@ function campBackgroundDraw() {
     background(255);
     drawCampSky();
     drawBackPalmTrees();
-    if (showSunny) {
+    if (showSunny || showWind) {
         drawSunlight4();
     }
     drawMidPalmTrees();
     drawBackSand();
-    if (showSunny) {
+    if (showSunny || showWind) {
         drawSunlight3();
     }
     drawFrontPalmTrees();
     drawMidSand();
-    if (showSunny) {
+    if (showSunny || showWind) {
         drawSunlight2();
     }
     drawPalmTrees();
     drawSand();
+
+    if (showRain) {
+        drawCampRain();
+    }
 
     drawResourcePot(width / 2 + 15, height / 2, 1);
     houseArrowDraw();
@@ -45,7 +49,7 @@ function campBackgroundDraw() {
         sleepSign();
     }
 
-    if (showSunny) {
+    if (showSunny || showWind) {
         drawSunlight1();
     }
     potArrowDraw();

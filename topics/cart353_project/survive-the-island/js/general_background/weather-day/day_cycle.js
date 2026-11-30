@@ -1,3 +1,14 @@
+let showNoon = false;
+let showAfternoon = false;
+let showSunset = false;
+let showDusk = false;
+let showNight = false;
+let showPostNight = false;
+let nightTime = false;
+let showDawn = false;
+let showSunrise = false;
+let showMorning = false;
+
 let state = 'NOON'
 let dayCount = 0;
 

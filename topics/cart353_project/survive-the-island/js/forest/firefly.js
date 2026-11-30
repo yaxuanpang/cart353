@@ -78,7 +78,7 @@ class Swarm {
 
                 if (random() < 0.5 && !this.reduced1) {
 
-                    this.butterflies.splice(i, 1);
+                    this.fireflies.splice(i, 1);
                 }
             }
             this.reduced1 = true;

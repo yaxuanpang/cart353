@@ -40,19 +40,23 @@ function forestBackgroundDraw() {
     drawMidSand();
     drawMidGrass();
     drawFrontPalmTrees1();
-    if (showSunny) {
+    if (showSunny || showWind) {
         sunRay4();
     }
     drawSand();
     drawGrass();
     drawFrontPalmTrees4();
-    if (showSunny) {
+
+    if (showSunny || showWind) {
         sunRay3();
     }
     drawMidSand2();
     drawMidGrass3();
+    drawOnlySplash();
+
     drawFrontPalmTrees5();
-    if (showSunny) {
+
+    if (showSunny || showWind) {
         sunRay2();
     }
     drawFrontPalmTrees6();
@@ -61,13 +65,22 @@ function forestBackgroundDraw() {
     if (showNoon || showAfternoon || showSunset || showDawn || showSunrise || showMorning) {
         butterflyDraw();
     }
+
+    if (showRain) {
+        drawForestRain();
+    }
+
     drawFrontPalmTrees7();
-    sunRay1();
+    if (showSunny || showWind) {
+        sunRay1();
+    }
+
     drawFrontPalmTrees8();
     drawAxeMove();
-    if (showSunny) {
+    if (showSunny || showWind) {
         sunRay0();
     }
+
     syncTreesWithWood();
 }
 
@@ -163,7 +176,7 @@ function chopTree() {
 
 function drawFog() {
     push();
-    if (showSunny) {
+    if (showSunny || showWind) {
         noStroke();
         if (showNoon || showMorning) {
             fill(84, 212, 255, 30);
@@ -183,6 +196,11 @@ function drawFog() {
         if (nightTime) {
             fill(0, 0, 0, 50);
         }
+        rect(0, 0, width, height);
+    }
+    if (showCloudy || showRain) {
+        noStroke();
+        fill(184, 182, 180, 30);
         rect(0, 0, width, height);
     }
     pop();
