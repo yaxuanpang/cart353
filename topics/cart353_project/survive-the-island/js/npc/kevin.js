@@ -24,10 +24,8 @@ let kevinDied = false;
 let showKevinDeadSign = false;
 
 function kevinPanic() {
-    if (kevinTookFish <= 10 || kevinTookWood <= 3 || kevinTookWater <= 15) {
-        if (dayCount >= 1) {
-            kevinPanicking = true;
-        }
+    if (kevinTookFish <= 5 || kevinTookWood <= 3 || kevinTookWater <= 6) {
+        kevinPanicking = true;
     }
 }
 
@@ -39,7 +37,7 @@ function kevinDeath() {
         return;
     }
 
-    if (dayCount >= 1 && (kevinTookFish <= 0 || kevinTookWood <= 0 || kevinTookWater <= 0)) {
+    if (dayCount >= 1 && (kevinTookFish < 0 || kevinTookWood < 0 || kevinTookWater < 0)) {
         if (millis() - deathKevinTimer > 30000) {
             kevinDied = true;
             showKevinDeadSign = true;
@@ -75,14 +73,14 @@ function kevinGive() {
         //less than 40 fish from player = low
         if (playerFish >= 40) {
             if (kevinCoins > 9) {
-                let kevinCollectedFish = floor(random(5, 10));
+                let kevinCollectedFish = floor(random(5, 18));
                 potCollectedFish += kevinCollectedFish;
                 kevinCoins -= 10;
             }
         }
         else {
             if (kevinCoins > 9) {
-                let kevinCollectedFish = floor(random(0, 7));
+                let kevinCollectedFish = floor(random(0, 12));
                 potCollectedFish += kevinCollectedFish;
                 kevinCoins -= 10;
             }
@@ -90,7 +88,7 @@ function kevinGive() {
         //less than 20 wood from player = low
         if (playerWood >= 20) {
             if (kevinCoins > 29) {
-                let kevinCollectedWood = floor(random(13, 36));
+                let kevinCollectedWood = floor(random(24, 36));
                 totalWoodCount += kevinCollectedWood;
                 potCollectedWood += kevinCollectedWood;
                 kevinCoins -= 30;
@@ -99,7 +97,7 @@ function kevinGive() {
         }
         else {
             if (kevinCoins > 29) {
-                let kevinCollectedWood = floor(random(10, 24));
+                let kevinCollectedWood = floor(random(18, 30));
                 totalWoodCount += kevinCollectedWood;
                 potCollectedWood += kevinCollectedWood;
                 kevinCoins -= 30;

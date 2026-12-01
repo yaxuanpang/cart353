@@ -24,10 +24,8 @@ let jessicaDied = false;
 let showJessicaDeadSign = false;
 
 function jessicaPanic() {
-    if (jessicaTookFish <= 5 || jessicaTookWood <= 9 || jessicaTookWater <= 12) {
-        if (dayCount >= 1) {
-            jessicaPanicking = true;
-        }
+    if (jessicaTookFish <= 5 || jessicaTookWood <= 6 || jessicaTookWater <= 3) {
+        jessicaPanicking = true;
     }
 }
 
@@ -39,7 +37,7 @@ function jessicaDeath() {
         return;
     }
 
-    if (dayCount >= 1 && (jessicaTookFish <= 0 || jessicaTookWood <= 0 || jessicaTookWater <= 0)) {
+    if (dayCount >= 1 && (jessicaTookFish < 0 || jessicaTookWood < 0 || jessicaTookWater < 0)) {
         if (millis() - deathJessicaTimer > 30000) {
             jessicaDied = true;
             showJessicaDeadSign = true;
@@ -90,7 +88,7 @@ function jessicaGive() {
         //less than 20 wood from player = low
         if (playerWood >= 20) {
             if (jessicaCoins > 29) {
-                let jessicaCollectedWood = floor(random(0, 7));
+                let jessicaCollectedWood = floor(random(0, 15));
                 totalWoodCount += jessicaCollectedWood;
                 potCollectedWood += jessicaCollectedWood;
                 jessicaCoins -= 30;
@@ -99,7 +97,7 @@ function jessicaGive() {
         }
         else {
             if (jessicaCoins > 29) {
-                let jessicaCollectedWood = floor(random(5, 15));
+                let jessicaCollectedWood = floor(random(7, 24));
                 totalWoodCount += jessicaCollectedWood;
                 potCollectedWood += jessicaCollectedWood;
                 jessicaCoins -= 30;

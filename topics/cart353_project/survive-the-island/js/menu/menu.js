@@ -16,7 +16,7 @@ let fishTaken = 0;
 let woodTaken = 0;
 let waterTaken = 0;
 
-let showInstruction = false;
+let showInstruction = true;
 
 let fishCooked = false;
 let waterFiltered = false;
@@ -104,6 +104,10 @@ function drawMenu() {
     drawNetMenu(netMenu);
     drawPlacedNet();
     trade();
+
+    if (showInstruction) {
+        drawInstructions();
+    }
 }
 
 function drawGoldCoinsMenu(menu) {
@@ -369,6 +373,10 @@ function islandButton(x, y) {
 }
 
 function drawInstructionButton() {
+    noStroke();
+    fill(255, 255, 255, 10);
+    rect(0, 0, 50, 50);
+
     strokeWeight(3);
     stroke(181, 110, 24);
     fill(181, 110, 24, 200);
@@ -384,6 +392,14 @@ function drawInstructionButton() {
 function menuMousePressed() {
     netMousePressed();
     cookingMousePressed(); // cooking and eating/drinking
+
+    let instructionClicked =
+        mouseX >= 0 &&
+        mouseX <= 50 &&
+        mouseY >= 0 &&
+        mouseY <= 50;
+
+
     if (showCollectedResourcesMenu) {
         let btn = collectedResourcesMenu.closeButton;
         if (mouseX >= btn.x && mouseX <= btn.x + btn.w &&
@@ -443,6 +459,10 @@ function menuMousePressed() {
             showNetMenu = true;
         }
     }
+
+    if (instructionClicked) {
+        showInstruction = !showInstruction;
+    }
 }
 
 function menuKeyPressed() {
@@ -457,5 +477,9 @@ function menuKeyPressed() {
     }
     if (key === '4') {
         showNetMenu = !showNetMenu;
+    }
+
+    if (keyCode === 73) {
+        showInstruction = !showInstruction;
     }
 }

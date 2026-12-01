@@ -171,7 +171,7 @@ function drawDayCycle() {
             jessicaTookWood = jessicaTookWood - 6;
             jessicaTookWater = jessicaTookWater - 3;
 
-            kevinTookFish = kevinTookFish - 10;
+            kevinTookFish = kevinTookFish - 5;
             kevinTookWood = kevinTookWood - 3;
             kevinTookWater = kevinTookWater - 6;
 
