@@ -18,6 +18,10 @@ let stopDelay = 0;// how long the rain lasts
 let isRaining = false;
 let rainAgain = false;
 
+let removeResource = false;
+let addWaterTimer = 0;
+let windTimer = 0;
+
 function weatherCycle() {
     showSunny = false;
     showWind = false;
@@ -38,20 +42,55 @@ function weatherCycle() {
                 isRaining = true;
                 rainTimer = millis();
                 stopDelay = random(15000, 30000);
+                addWaterTimer = millis();
             }
         }
         else {
             showRain = true;
+            if (millis() - addWaterTimer > 2000) {
+                addWaterTimer = millis();
+                potCollectedWater = potCollectedWater + 1;
+                if (potCollectedWood > 0) {
+                    potCollectedWood = potCollectedWood - 1;
+                }
+                else {
+                    potCollectedWood = 0;
+                }
+            }
             if (millis() - rainTimer > stopDelay) {
                 isRaining = false;
                 rainTimer = millis();
-                startDelay = random(3000, 10000);
+                startDelay = random(3000, 5000);
                 rainAgain = random(1) < 0.5;
             }
         }
     }
     else if (weatherState === 'WINDY') {
         showWind = true;
+        if (millis() - windTimer > 50000) { // every 50 seconds it takes out a random amount again (3 times a day)
+            windTimer = millis();
+            if (!removeResource) {
+                let removeFish = round(random(0, 3));
+                potCollectedFish = potCollectedFish - removeFish;
+                if (potCollectedFish < 0) {
+                    potCollectedFish = 0;
+                }
+
+                let removeWood = round(random(0, 5));
+                potCollectedWood = potCollectedWood - removeWood;
+                if (potCollectedWood < 0) {
+                    potCollectedWood = 0;
+                }
+
+                let removeWater = round(random(0, 6));
+                potCollectedWater = potCollectedWater - removeWater;
+                if (potCollectedWater < 0) {
+                    potCollectedWater = 0;
+                }
+
+                removeResource = true;
+            }
+        }
     }
 }
 

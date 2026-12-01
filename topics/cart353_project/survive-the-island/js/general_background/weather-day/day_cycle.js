@@ -165,6 +165,16 @@ function drawDayCycle() {
             playerWood = 0;
             playerWater = 0;
             dayCount++;
+            removeResource = false;
+
+            jessicaTookFish = jessicaTookFish - 5;
+            jessicaTookWood = jessicaTookWood - 6;
+            jessicaTookWater = jessicaTookWater - 3;
+
+            kevinTookFish = kevinTookFish - 10;
+            kevinTookWood = kevinTookWood - 3;
+            kevinTookWater = kevinTookWater - 6;
+
         }
     }
     else if (state === 'DAWN') {

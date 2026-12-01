@@ -89,7 +89,7 @@ class Colony {
             this.reducedWave1 = true;
         }
 
-        if (treesChopped >= 18) { // 18 trees are chopped down
+        if (treesChopped >= 36) { // 36 trees are chopped down
 
             for (let i = this.butterflies.length - 1; i >= 0; i--) {
 
@@ -101,7 +101,7 @@ class Colony {
             this.reducedWave2 = true;
         }
 
-        if (treesChopped >= 24) { // 24 trees are chopped down
+        if (treesChopped >= 60) { // 60 trees are chopped down
 
             for (let i = this.butterflies.length - 1; i >= 0; i--) {
 

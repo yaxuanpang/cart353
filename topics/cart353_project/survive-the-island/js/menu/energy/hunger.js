@@ -1,3 +1,5 @@
+let hungerLevel = 4;
+
 const hunger = {
     body: {
         x: 80,
@@ -5,16 +7,16 @@ const hunger = {
         w: 45,
         h: 15
     },
-    color: {
-        first: "#ff00aeff",
-        second: "#f207d3ff",
-        third: "#e607f2ff",
-        fourth: "#d400ffff",
-        fifth: "#c300ffff",
-        sixth: "#a200ffff"
-    },
+    color: [
+        "#ff00aeff",
+        "#f207d3ff",
+        "#e607f2ff",
+        "#d400ffff",
+        "#c300ffff",
+        "#a200ffff"
+    ],
     off: "#8c530d"
-}
+};
 
 function hungerDraw() {
     drawHungerBar();
@@ -40,52 +42,29 @@ function drawHungerBar() {
     pop();
 }
 
-function drawHunger1() {
+function drawHungerLevel() {
+    let segmentsOn = ceil(hungerLevel);
+
     push();
     noStroke();
-    fill(hunger.color.first);
-    rect(hunger.body.x, hunger.body.y, hunger.body.w, hunger.body.h);
+    for (let i = 0; i < 6; i++) {
+        if (i < segmentsOn) {
+            fill(hunger.color[i]);
+        }
+        else {
+            fill(hunger.off);
+        }
+        rect(hunger.body.x + i * 45, hunger.body.y, hunger.body.w, hunger.body.h);
+    }
     pop();
 }
 
-function drawHunger2() {
-    push();
-    noStroke();
-    fill(hunger.color.second);
-    rect(hunger.body.x + 45, hunger.body.y, hunger.body.w, hunger.body.h);
-    pop();
-}
-
-function drawHunger3() {
-    push();
-    noStroke();
-    fill(hunger.color.third);
-    rect(hunger.body.x + 90, hunger.body.y, hunger.body.w, hunger.body.h);
-    pop();
-}
-
-function drawHunger4() {
-    push();
-    noStroke();
-    fill(hunger.color.fourth);
-    rect(hunger.body.x + 135, hunger.body.y, hunger.body.w, hunger.body.h);
-    pop();
-}
-
-
-function drawHunger5() {
-    push();
-    noStroke();
-    fill(hunger.color.fifth);
-    rect(hunger.body.x + 180, hunger.body.y, hunger.body.w, hunger.body.h);
-    pop();
-}
-
-
-function drawHunger6() {
-    push();
-    noStroke();
-    fill(hunger.color.sixth);
-    rect(hunger.body.x + 225, hunger.body.y, hunger.body.w, hunger.body.h);
-    pop();
+function hungerDrain() {
+    if (isSleeping) {
+        hungerLevel = hungerLevel - (1 / 30) / 60;
+    }
+    else {
+        hungerLevel = hungerLevel - (1 / 30) / 30;
+    }
+    hungerLevel = constrain(hungerLevel, 0, 6);
 }

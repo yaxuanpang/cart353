@@ -146,6 +146,8 @@ function houseMousePressed() {
 
         if (showPayHouseSign && clickedPurchaseHouseButton && woodTaken >= 20) {
             woodTaken -= 20;
+            jessicaTookWood -= 20;
+            kevinTookWood -= 20;
             showHouse = true;
             showPayHouseSign = false;
             return;

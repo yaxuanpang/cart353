@@ -32,8 +32,8 @@ function convertCollectedToPot() {
 }
 
 function convertPotToTaken() {
-    if (potTaken && !nightTime) {
-        if (takeOutLow) {
+    if (potTaken) {
+        if (takeOutLow && !isSleeping) {
             fishTaken += round(potCollectedFish * 0.3);
             woodTaken += round(potCollectedWood * 0.3);
             waterTaken += round(potCollectedWater * 0.3);

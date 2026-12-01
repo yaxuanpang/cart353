@@ -3,10 +3,10 @@ let showCamp = true;
 let showBeach = false;
 let showForest = false;
 
-let startTime = 0;
-
 let beachCharged = false;
 let forestCharged = false;
+
+let Dead = false;
 
 
 function setup() {
@@ -23,16 +23,31 @@ function setup() {
 }
 
 function draw() {
-    jessicaGive(); //jessica contribution to pot
-    kevinGive(); //kevin contribution to pot
-    jessicaPotTaken(); //jessica taking from pot
-    kevinPotTaken(); //jessica taking from pot
-    drawDayCycle(); //day cycle
-    dailyWeather(); //daily weather
-    weatherCycle(); //weather cycle
-    playerSleeping(); //sleep and awake cycle
-    waterEvaporating(); //water from waterCollected evaporates
+    if (!Dead) {
+        jessicaGive(); //jessica contribution to pot
+        kevinGive(); //kevin contribution to pot
 
+        jessicaPotTaken(); //jessica taking from pot
+        kevinPotTaken(); //jessica taking from pot
+
+        drawDayCycle(); //day cycle
+        dailyWeather(); //daily weather
+        weatherCycle(); //weather cycles
+
+        playerSleeping(); //sleep and awake cycle
+        waterEvaporating(); //water from waterCollected evaporates
+
+        jessicaDeath();
+        kevinDeath();
+
+        energyDrain(); //energy
+        hungerDrain(); //hunger
+        thirstDrain(); //thirst
+
+        if (energyLevel <= 0 || hungerLevel <= 0 || thirstLevel <= 0) {
+            Dead = true;
+        } // if energy, hunger or thirst is at 0, the player is dead
+    }
     //island overview
     if (showIsland) {
         islandDraw();
@@ -71,6 +86,7 @@ function draw() {
     //camp
     if (showCamp) {
         campDraw();
+
         if (showCloudy || showRain) {
             fill(10, 10, 10, 70);
             rect(0, 0, width, height);
@@ -326,6 +342,60 @@ function draw() {
         //they cannot leave camp
         forestCharged = false;
     }
+
+    if (!Dead) {
+        showCamp = false;
+        showBeach = false;
+        showForest = false;
+        showIsland = false;
+        noStroke();
+        fill(0);
+        rect(0, 0, width, height);
+        fill(255);
+        textAlign(CENTER, CENTER);
+        textSize(50);
+        text("GAME OVER", width / 2 + 20, height / 3);
+        textSize(40);
+        if (energyLevel === 0) {
+            text("You died from lack of sleep", width / 2 + 20, height / 3 + 100);
+        }
+        if (hungerLevel === 0) {
+            text("You died from hunger", width / 2 + 20, height / 3 + 100);
+        }
+        if (thirstLevel === 0) {
+            text("You died from dehydration", width / 2 + 20, height / 3 + 100);
+        }
+        text("Day " + dayCount, width / 2 + 20, height / 2 + 90);
+
+        textSize(30);
+        if (jessicaDied) {
+            fill(255);
+            text("Jessica status: Dead", width / 2 + 60, height / 2 + 170);
+            fill(255, 0, 0);
+            circle(width / 2 - 130, height / 2 + 220, 20);
+        }
+        else {
+            fill(255);
+            text("Jessica status: Alive", width / 2 + 60, height / 2 + 170);
+            fill(0, 255, 0);
+            circle(width / 2 - 130, height / 2 + 220, 20);
+
+        }
+
+        if (kevinDied) {
+            fill(255);
+            text("Kevin status: Dead", width / 2 + 53, height / 2 + 220);
+            fill(255, 0, 0);
+            circle(width / 2 - 130, height / 2 + 170, 20);
+        }
+        else {
+            fill(255);
+            text("Kevin status: Alive", width / 2 + 53, height / 2 + 220);
+            fill(0, 255, 0);
+            circle(width / 2 - 130, height / 2 + 170, 20);
+        }
+
+    }
 }
 
 //mousePressed functions
@@ -355,7 +425,6 @@ function mousePressed() {
         houseMousePressed();
         fireMousePressed();
         potMousePressed();
-        cookingMousePressed();
     }
 }
 

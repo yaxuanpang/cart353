@@ -19,7 +19,7 @@ function cookingFood() {
         }
         else {
             cookingFish();
-            if (millis() - cookingTime > 15000) {   // 15 seconds passed
+            if (millis() - cookingTime > 7000) {   // 15 seconds passed
                 fishCooking = false;
                 fishCooked = true;
             }
@@ -39,7 +39,7 @@ function filterDrink() {
         }
         else {
             drawBucket(750, 450, 0.6);
-            if (millis() - filteringTime > 15000) {   // 15 seconds passed
+            if (millis() - filteringTime > 7000) {   // 15 seconds passed
                 filteringWater = false;
                 waterFiltered = true;
             }
@@ -58,36 +58,44 @@ function cookingFish() {
 }
 
 function cookingMousePressed() {
-    if (showMainResourceMenu && showCamp) {
+    if (showMainResourceMenu && !isSleeping) {
         let clickedFish =
             mouseX >= 892 &&
             mouseX <= 1022 &&
             mouseY >= 595 &&
             mouseY <= 732;
 
-        if (showFire && clickedFish && !fishCooking && fishTaken > 0) {
+        if (showCamp && showFire && clickedFish && !fishCooking && fishTaken > 0) {
             fishCooking = true;
             cookingTime = millis();
         }
 
         if (fishCooked && clickedFish) {
+            if (fishTaken >= 5) {
+                fishTaken = fishTaken - 5;
+                hungerLevel = min(hungerLevel + 1, 6);
+            }
             fishCooking = false;
         }
     }
 
-    if (showMainResourceMenu && showCamp) {
+    if (showMainResourceMenu && !isSleeping) {
         let clickedWater =
             mouseX >= 1292 &&
             mouseX <= 1422 &&
             mouseY >= 595 &&
             mouseY <= 732;
 
-        if (showFire && clickedWater && !filteringWater && waterTaken > 0) {
+        if (showCamp && showFire && clickedWater && !filteringWater && waterTaken > 0) {
             filteringWater = true;
             filteringTime = millis();
         }
 
         if (waterFiltered && clickedWater) {
+            if (waterTaken >= 3) {
+                waterTaken = waterTaken - 3;
+                thirstLevel = min(thirstLevel + 1, 6);
+            }
             filteringWater = false;
         }
     }

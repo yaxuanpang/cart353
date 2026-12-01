@@ -1,3 +1,5 @@
+let thirstLevel = 5;   // how many segments are on (6 = full)
+
 const thirst = {
     body: {
         x: 392,
@@ -5,16 +7,16 @@ const thirst = {
         w: 45,
         h: 15
     },
-    color: {
-        first: "#55e5feff",
-        second: "#55cefeff",
-        third: "#55a7feff",
-        fourth: "#5588feff",
-        fifth: "#556cfeff",
-        sixth: "#6355feff"
-    },
+    color: [
+        "#55e5feff",
+        "#55cefeff",
+        "#55a7feff",
+        "#5588feff",
+        "#556cfeff",
+        "#6355feff"
+    ],
     off: "#8c530d"
-}
+};
 
 function thirstDraw() {
     drawThirstBar();
@@ -23,7 +25,6 @@ function thirstDraw() {
     fill(130, 75, 9, 100);
     rect(510, 595, 60, 60, 5);
     drawWaterIcon(540, 630, 0.7);
-
 }
 
 function drawThirstBar() {
@@ -41,52 +42,29 @@ function drawThirstBar() {
     pop();
 }
 
-function drawThirst1() {
-    push();
-    noStroke();
-    fill(thirst.color.first);
-    rect(thirst.body.x, thirst.body.y, thirst.body.w, thirst.body.h);
-    pop();
+function thirstDrain() {
+    if (isSleeping) {
+        thirstLevel = thirstLevel - (1 / 30) / 45;
+    }
+    else {
+        thirstLevel = thirstLevel - (1 / 30) / 20;
+    }
+    thirstLevel = constrain(thirstLevel, 0, 6);
 }
 
-function drawThirst2() {
+function drawThirstLevel() {
+    let segmentsOn = ceil(thirstLevel);
+
     push();
     noStroke();
-    fill(thirst.color.second);
-    rect(thirst.body.x + 45, thirst.body.y, thirst.body.w, thirst.body.h);
-    pop();
-}
-
-function drawThirst3() {
-    push();
-    noStroke();
-    fill(thirst.color.third);
-    rect(thirst.body.x + 90, thirst.body.y, thirst.body.w, thirst.body.h);
-    pop();
-}
-
-function drawThirst4() {
-    push();
-    noStroke();
-    fill(thirst.color.fourth);
-    rect(thirst.body.x + 135, thirst.body.y, thirst.body.w, thirst.body.h);
-    pop();
-}
-
-
-function drawThirst5() {
-    push();
-    noStroke();
-    fill(thirst.color.fifth);
-    rect(thirst.body.x + 180, thirst.body.y, thirst.body.w, thirst.body.h);
-    pop();
-}
-
-
-function drawThirst6() {
-    push();
-    noStroke();
-    fill(thirst.color.sixth);
-    rect(thirst.body.x + 225, thirst.body.y, thirst.body.w, thirst.body.h);
+    for (let i = 0; i < 6; i++) {
+        if (i < segmentsOn) {
+            fill(thirst.color[i]);
+        }
+        else {
+            fill(thirst.off);
+        }
+        rect(thirst.body.x + i * 45, thirst.body.y, thirst.body.w, thirst.body.h);
+    }
     pop();
 }

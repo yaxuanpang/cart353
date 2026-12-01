@@ -93,6 +93,12 @@ function campBackgroundDraw() {
     if (showKevinTakenSign) {
         kevinTakenSign();
     }
+    if (showJessicaDeadSign) {
+        jessicaDeadSign();
+    }
+    if (showKevinDeadSign) {
+        kevinDeadSign();
+    }
 }
 
 // ======== PALM TREES =======

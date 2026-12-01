@@ -18,6 +18,11 @@ let kevinTimer = 0;
 
 let kevinSleeping = false;
 
+let deathKevinTimer = 0;
+let closeKevinDeathTimer = 0
+let kevinDied = false;
+let showKevinDeadSign = false;
+
 function kevinPanic() {
     if (kevinTookFish <= 10 || kevinTookWood <= 3 || kevinTookWater <= 15) {
         if (dayCount >= 1) {
@@ -26,8 +31,46 @@ function kevinPanic() {
     }
 }
 
+function kevinDeath() {
+    if (kevinDied) {
+        if (showKevinDeadSign && millis() - closeKevinDeathTimer > 10000) {
+            showKevinDeadSign = false;
+        }
+        return;
+    }
+
+    if (dayCount >= 1 && (kevinTookFish <= 0 || kevinTookWood <= 0 || kevinTookWater <= 0)) {
+        if (millis() - deathKevinTimer > 30000) {
+            kevinDied = true;
+            showKevinDeadSign = true;
+            closeKevinDeathTimer = millis();
+        }
+    }
+    else {
+        deathKevinTimer = millis();
+    }
+}
+
+function kevinDeadSign() {
+    push();
+    translate(640, 20);
+    strokeWeight(3);
+    stroke(117, 66, 2);
+    fill(140, 83, 13);
+    rect(0, 0, 250, 60, 10);
+    noStroke();
+    fill(255, 0, 0);
+    circle(60, 30, 13);
+    textAlign(CENTER, CENTER);
+    noStroke();
+    fill(255);
+    textSize(20);
+    text("Kevin died", 135, 30);
+    pop();
+}
+
 function kevinGive() {
-    if (showSunset && !kevinGiven) {
+    if (showSunset && !kevinGiven && !kevinDied) {
         //low player contribution = high kevin contribution
         //less than 40 fish from player = low
         if (playerFish >= 40) {
@@ -84,7 +127,7 @@ function kevinGive() {
 }
 
 function kevinPotTaken() {
-    if (showAfternoon) {
+    if (showAfternoon && !kevinDied) {
         kevinTakenFish = false;
         kevinTakenWood = false;
         kevinTakenWater = false;
@@ -159,21 +202,21 @@ function kevinTakeWood() {
                 let roll = random(100);
                 if (kevinPanicking) {
                     if (roll < 15) {
-                        kevinTookFish += potCollectedFish;
-                        potCollectedFish = 0;
-                        console.log("greedy kevin:" + kevinTookFish);
+                        kevinTookWood += potCollectedWood;
+                        potCollectedWood = 0;
+                        console.log("greedy kevin:" + kevinTookWood);
                     }
                     else if (roll < 70) {
-                        kevinTookFish += round(potCollectedFish * 0.5);
-                        potCollectedFish -= round(potCollectedFish * 0.5);
-                        console.log("kevin good:" + kevinTookFish);
+                        kevinTookWood += round(potCollectedWood * 0.5);
+                        potCollectedWood -= round(potCollectedWood * 0.5);
+                        console.log("kevin good:" + kevinTookWood);
                     }
                     else {
-                        kevinTookFish += round(potCollectedFish * 0.3);
-                        potCollectedFish -= round(potCollectedFish * 0.3);
-                        console.log("kevin nice:" + kevinTookFish);
+                        kevinTookWood += round(potCollectedWood * 0.3);
+                        potCollectedWood -= round(potCollectedWood * 0.3);
+                        console.log("kevin nice:" + kevinTookWood);
                     }
-                    kevinTakenFish = true;
+                    kevinTakenWood = true;
                 }
                 else {
                     if (roll < 5) {
@@ -206,21 +249,21 @@ function kevinTakeWater() { //higher chance of kevin taking more water
                 let roll = random(100);
                 if (kevinPanicking) {
                     if (roll < 20) {
-                        kevinTookFish += potCollectedFish;
-                        potCollectedFish = 0;
-                        console.log("greedy kevin:" + kevinTookFish);
+                        kevinTookWater += potCollectedWater;
+                        potCollectedWater = 0;
+                        console.log("greedy kevin:" + kevinTookWater);
                     }
                     else if (roll < 60) {
-                        kevinTookFish += round(potCollectedFish * 0.5);
-                        potCollectedFish -= round(potCollectedFish * 0.5);
-                        console.log("kevin good:" + kevinTookFish);
+                        kevinTookWater += round(potCollectedWater * 0.5);
+                        potCollectedWater -= round(potCollectedWater * 0.5);
+                        console.log("kevin good:" + kevinTookWater);
                     }
                     else {
-                        kevinTookFish += round(potCollectedFish * 0.3);
-                        potCollectedFish -= round(potCollectedFish * 0.3);
-                        console.log("kevin nice:" + kevinTookFish);
+                        kevinTookWater += round(potCollectedWater * 0.3);
+                        potCollectedWater -= round(potCollectedWater * 0.3);
+                        console.log("kevin nice:" + kevinTookWater);
                     }
-                    kevinTakenFish = true;
+                    kevinTakenWater = true;
                 }
                 else {
                     if (roll < 10) {

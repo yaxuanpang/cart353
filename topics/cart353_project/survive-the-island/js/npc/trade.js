@@ -290,7 +290,7 @@ function kevinNotEnoughSign() {
 }
 
 function tradeKeyPressed() {
-    if (keyCode === 74) {                       // J
+    if (keyCode === 74 && !jessicaDied) { // J
         jessicaTrade = !jessicaTrade;
         kevinTrade = false;
         showJessicaNotEnough = false;
@@ -299,7 +299,7 @@ function tradeKeyPressed() {
             showJessicaNotEnough = true;
         }
     }
-    else if (keyCode === 75) {                  // K
+    else if (keyCode === 75 && !kevinDied) { // K
         kevinTrade = !kevinTrade;
         jessicaTrade = false;
         showJessicaNotEnough = false;

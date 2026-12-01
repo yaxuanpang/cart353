@@ -12,9 +12,9 @@ let woodCollected = 0;
 let waterCollected = 0;
 
 
-let fishTaken = 20;
-let woodTaken = 30;
-let waterTaken = 20;
+let fishTaken = 0;
+let woodTaken = 0;
+let waterTaken = 0;
 
 let showInstruction = false;
 
@@ -383,6 +383,7 @@ function drawInstructionButton() {
 
 function menuMousePressed() {
     netMousePressed();
+    cookingMousePressed(); // cooking and eating/drinking
     if (showCollectedResourcesMenu) {
         let btn = collectedResourcesMenu.closeButton;
         if (mouseX >= btn.x && mouseX <= btn.x + btn.w &&

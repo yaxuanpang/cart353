@@ -18,6 +18,11 @@ let jessicaTimer = 0;
 
 let jessicaSleeping = false;
 
+let deathJessicaTimer = 0;
+let closeJessicaDeathTimer = 0;
+let jessicaDied = false;
+let showJessicaDeadSign = false;
+
 function jessicaPanic() {
     if (jessicaTookFish <= 5 || jessicaTookWood <= 9 || jessicaTookWater <= 12) {
         if (dayCount >= 1) {
@@ -26,13 +31,51 @@ function jessicaPanic() {
     }
 }
 
+function jessicaDeath() {
+    if (jessicaDied) {
+        if (showJessicaDeadSign && millis() - closeJessicaDeathTimer > 10000) {
+            showJessicaDeadSign = false;
+        }
+        return;
+    }
+
+    if (dayCount >= 1 && (jessicaTookFish <= 0 || jessicaTookWood <= 0 || jessicaTookWater <= 0)) {
+        if (millis() - deathJessicaTimer > 30000) {
+            jessicaDied = true;
+            showJessicaDeadSign = true;
+            closeJessicaDeathTimer = millis();
+        }
+    }
+    else {
+        deathJessicaTimer = millis();
+    }
+}
+
+function jessicaDeadSign() {
+    push();
+    translate(640, 100);
+    strokeWeight(3);
+    stroke(117, 66, 2);
+    fill(140, 83, 13);
+    rect(0, 0, 250, 60, 10);
+    noStroke();
+    fill(255, 0, 0);
+    circle(60, 30, 13);
+    textAlign(CENTER, CENTER);
+    noStroke();
+    fill(255);
+    textSize(20);
+    text("Jessica died", 135, 30);
+    pop();
+}
+
 function jessicaGive() {
-    if (showAfternoon && !jessicaGiven) {
+    if (showAfternoon && !jessicaGiven && !jessicaDied) {
         //low player contribution = high jessica contribution
         //less than 40 fish from player = low
         if (playerFish >= 40) {
             if (jessicaCoins > 9) {
-                let jessicaCollectedFish = floor(random(0, 20));
+                let jessicaCollectedFish = floor(random(0, 20)); //rounds down --> 0.9 = 0
                 potCollectedFish += jessicaCollectedFish;
                 jessicaCoins -= 10;
             }
@@ -84,7 +127,7 @@ function jessicaGive() {
 }
 
 function jessicaPotTaken() {
-    if (showAfternoon) {
+    if (showAfternoon && !jessicaDied) {
         jessicaTakenFish = false;
         jessicaTakenWood = false;
         jessicaTakenWater = false;
@@ -97,7 +140,7 @@ function jessicaPotTaken() {
     jessicaTakeWood();
     jessicaTakeWater();
 
-    if (!jessicaSignShown) {
+    if (!jessicaSignShown && !jessicaDied) {
         if (jessicaTakenFish || jessicaTakenWood || jessicaTakenWater) {
             showJessicaTakenSign = true;
             jessicaSignShown = true;
