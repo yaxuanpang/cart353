@@ -12,18 +12,25 @@ function islandDraw() {
 //drawing the island shape
 function drawIsland(baseRadius, variance, col, noiseFreq, waveOffset = 0) {
     push();
-    fill(col);
+    fill(col); // color
     noStroke();
 
     beginShape();
 
+    // one point for every degree in a circle
     for (let a = 0; a < 360; a += 1) {
+        // turn the angle into x and y for the noise
+        // noiseFreq controls how bumpy the edge is
         let nx = map(cos(a), -1, 1, 0, noiseFreq);
         let ny = map(sin(a), -1, 0.8, 0, noiseFreq);
 
+        // makes the island wider on some sides
         let asymmetry = sin(a * 2) * 30;
+        // distance from the centre = base size + wave offset + asymmetry
+        // random bump from noise (variance)
         let r = baseRadius + waveOffset + asymmetry + map(noise(nx, ny), 0, 1, -variance, variance);
 
+        // turn the angle and distance into a point on the screen
         let x = r * cos(a);
         let y = r * sin(a);
         vertex(x, y);
@@ -41,9 +48,10 @@ function islandDetails() {
     translate(width / 2, height / 2 - 30);
 
 
+    // makes the waves move in and out
     let t = frameCount * 1.5;
 
-    // 1. Ocean
+    // 1. Ocean --> dark to light (outside to inside)
     let nowhereOcean = sin(t) * 12;
     drawIsland(630, 155, color(15, 111, 189, 100), 0.7, nowhereOcean);
 

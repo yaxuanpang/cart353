@@ -23,12 +23,14 @@ let closeKevinDeathTimer = 0
 let kevinDied = false;
 let showKevinDeadSign = false;
 
+// panic
 function kevinPanic() {
     if (kevinTookFish <= 5 || kevinTookWood <= 3 || kevinTookWater <= 6) {
         kevinPanicking = true;
     }
 }
 
+// kevin dead
 function kevinDeath() {
     if (kevinDied) {
         if (showKevinDeadSign && millis() - closeKevinDeathTimer > 10000) {

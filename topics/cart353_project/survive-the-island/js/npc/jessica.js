@@ -23,12 +23,14 @@ let closeJessicaDeathTimer = 0;
 let jessicaDied = false;
 let showJessicaDeadSign = false;
 
+// panic
 function jessicaPanic() {
     if (jessicaTookFish <= 5 || jessicaTookWood <= 6 || jessicaTookWater <= 3) {
         jessicaPanicking = true;
     }
 }
 
+// jessica dead
 function jessicaDeath() {
     if (jessicaDied) {
         if (showJessicaDeadSign && millis() - closeJessicaDeathTimer > 10000) {

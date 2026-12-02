@@ -25,6 +25,7 @@ let tradedKevinWater = 0;
 let showJessicaNotEnough = false;
 let showKevinNotEnough = false;
 
+// if NPCs dont have enough money or resources to trade a message pops up
 function trade() {
     if (jessicaTrade) {
         askingTradeJessicaSign();
@@ -36,13 +37,17 @@ function trade() {
     }
 }
 
+// jessica trade
 function jessicaCanTrade() {
+    // has resources and coins
     let hasResources = round(jessicaTookFish * 0.1) + round(jessicaTookWood * 0.1) + round(jessicaTookWater * 0.1) > 0;
     let hasCoins = jessicaCoins >= 10;
     return hasResources && hasCoins;
 }
 
+// kevin trade
 function kevinCanTrade() {
+    // has resources and coins
     let hasResources = round(kevinTookFish * 0.1) + round(kevinTookWood * 0.1) + round(kevinTookWater * 0.1) > 0;
     let hasCoins = kevinCoins >= 10;
     return hasResources && hasCoins;
@@ -166,6 +171,7 @@ function tradeWithJessica1() {
     jessicaOption1 = true;
 }
 
+// messages
 function askingTradeJessicaSign() {
     push();
     translate(1229, height / 2 - 200);
@@ -289,6 +295,7 @@ function kevinNotEnoughSign() {
     pop();
 }
 
+// keys to make the trade
 function tradeKeyPressed() {
     if (keyCode === 74 && !jessicaDied) { // J
         jessicaTrade = !jessicaTrade;

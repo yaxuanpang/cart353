@@ -7,7 +7,9 @@ function beachDraw() {
     drawMenu();
 }
 
+// beach interactions
 function beachMousePressed() {
+    // beach arrow on island
     let beachCX = width / 2 + (-183);
     let beachCY = height / 2 - 30 + (-35);
 

@@ -11,17 +11,17 @@ Survive the island is a game about survival and community. You (player) and 2 ot
 
 
 ## Screenshot(s)
-> ![Image of my game](./assets/images/image1.jpg)
-> ![Image of my game](./assets/images/image2.jpg)
-> ![Image of my game](./assets/images/image3.jpg)
-> ![Image of my game](./assets/images/image4.jpg)
-> ![Image of my game](./assets/images/image5.jpg)
-> ![Image of my game](./assets/images/image6.jpg)
-> ![Image of my game](./assets/images/image7.jpg)
-> ![Image of my game](./assets/images/image8.jpg)
-> ![Image of my game](./assets/images/image9.jpg)
-> ![Image of my game](./assets/images/image10.jpg)
-> ![Image of my game](./assets/images/image11.jpg)
+> ![Image of my game](./assets/images/image1.jpeg)
+> ![Image of my game](./assets/images/image2.jpeg)
+> ![Image of my game](./assets/images/image3.jpeg)
+> ![Image of my game](./assets/images/image4.jpeg)
+> ![Image of my game](./assets/images/image5.jpeg)
+> ![Image of my game](./assets/images/image6.jpeg)
+> ![Image of my game](./assets/images/image7.jpeg)
+> ![Image of my game](./assets/images/image8.jpeg)
+> ![Image of my game](./assets/images/image9.jpeg)
+> ![Image of my game](./assets/images/image10.jpeg)
+> ![Image of my game](./assets/images/image11.jpeg)
 
 
 ## Attribution

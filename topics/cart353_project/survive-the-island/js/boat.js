@@ -22,6 +22,7 @@ function gameTime() {
     return millis() - gameBeganAt;
 }
 
+//draws the boat
 function drawBoat() {
     push();
     translate(boatX, boatY);
@@ -58,6 +59,7 @@ function drawBoat() {
     pop();
 }
 
+// draws ocean water
 function oceanWater() {
     push();
     noStroke();
@@ -76,6 +78,7 @@ function oceanWater() {
     pop();
 }
 
+// draws background water
 function backWater() {
     //the ocean
     push();
@@ -94,6 +97,7 @@ function backWater() {
     pop();
 }
 
+// draws the sun and clouds
 function skyBackground() {
     push();
     noStroke();
@@ -112,6 +116,7 @@ function skyBackground() {
     pop();
 }
 
+// draws the side of the island
 function islandSide() {
     push();
     noStroke();
@@ -123,6 +128,7 @@ function islandSide() {
     pop();
 }
 
+// draws the sun in the intro
 function drawStartSun() {
     push();
     translate(backgroundX, 0);
@@ -156,7 +162,9 @@ function drawStartSun() {
     pop();
 }
 
+// waves transitioning from intro to the game
 function transitionWaves() {
+    //moves the waves up when the boat crashes on the island
     if (boatY > 210) {
         if (wave1Y > 570) {
             wave1Y = max(570, wave1Y - waveSpeed);
@@ -183,6 +191,7 @@ function transitionWaves() {
         }
     }
 
+    // draws the waves
     push();
     noStroke();
     beginShape();
