@@ -1,44 +1,59 @@
+//main areas of the game
 let showIsland = true;
 let showCamp = false;
 let showBeach = false;
 let showForest = false;
 
+//charge coins to travel here
 let beachCharged = false;
 let forestCharged = false;
 
+//intro to game
 let gameStart = true;
-let dead = false;
 let started = false;
 
+// win/lose
+let dead = false;
+let won = false;
+
+//music and sound effects
+// general
 let music;
-let startFireSound;
-let fireCracklingSound;
 let clickSound;
 let thudSound;
 
+// camp
+let startFireSound;
+let fireCracklingSound;
 let dayForestSound;
 let nightForestSound;
 let softWindSound;
 
+// beach
 let waveSound;
 let underwaterSound;
 let bucketSound;
 let netSound;
 
+// forest
 let dayTreeSound;
 let nightTreeSound;
 let rustleSound;
 let hitSound;
 
+// windy
 let harshWindSound;
 let rainSound;
 let softRainSound;
 
+// intro
 let boatHitSound;
 let waterSound;
 
+// boat hits the island
 let boatHit = false;
 
+//preloading sounds
 function preload() {
     soundFormats('mp3');
     music = loadSound('assets/sounds/music.mp3');
@@ -71,6 +86,7 @@ function preload() {
     waterSound = loadSound('assets/sounds/intro_water.mp3');
 }
 
+//setup, angle in degrees
 function setup() {
     createCanvas(1500, 750); //canvas size
     angleMode(DEGREES); //angle is in degrees
@@ -81,9 +97,9 @@ function setup() {
     beachSetup();
     forestSetup();
 
-    rainSetup();
+    rainSetup(); //rain
 }
-
+// before start of intro
 function draw() {
     if (!started) {
         islandX = 1800;
@@ -111,6 +127,8 @@ function draw() {
         fill(255);
         text("Start Game", width / 2 + 70, height / 2 + 25);
     }
+
+    // if clicked on start --> intro starts
     else if (started) {
         if (gameStart) {
             if (boatX < 1140) {
@@ -128,7 +146,6 @@ function draw() {
                 }
                 boatY += sinkSpeed;
             }
-
             background(66, 161, 255);
             skyBackground();
             oceanWater();
@@ -142,6 +159,7 @@ function draw() {
 
             transitionWaves();
         }
+        // if intro is finished, main game starts
         else if (!gameStart) {
             if (!music.isPlaying()) {
                 music.setVolume(0.1);
@@ -151,7 +169,8 @@ function draw() {
             beachSounds();
             forestSounds();
 
-            if (!dead) {
+            // if player is not dead or has not won yet
+            if (!dead && !won) {
                 jessicaGive(); //jessica contribution to pot
                 kevinGive(); //kevin contribution to pot
 
@@ -173,7 +192,7 @@ function draw() {
                 thirstDrain(); //thirst
 
             }
-            if (energyLevel <= 0 || hungerLevel <= 0 || thirstLevel <= 0) {
+            if (!won && (energyLevel <= 0 || hungerLevel <= 0 || thirstLevel <= 0)) {
                 dead = true;
             } // if energy, hunger or thirst is at 0, the player is dead
             //island overview
@@ -332,12 +351,12 @@ function draw() {
                     }
                     beachCharged = true;
                 }
-                if (showCloudy || showRain) {
+                if (showCloudy || showRain) { // overcast from cloudy weather
                     fill(10, 10, 10, 70);
                     rect(0, 0, width, height);
                 }
 
-                if (nightTime) {
+                if (nightTime) { //darker sky
                     noStroke();
                     fill(0, 0, 0, 200);
                     rect(0, 0, width, height);
@@ -377,6 +396,7 @@ function draw() {
                         circle(width / 2 + 20, 50, 50);
                         fill(255, 255, 255, 50);
                         circle(width / 2 + 20, 50, 80);
+
                         sunBeam0001();
                     }
                     fishGlowDraw();
@@ -475,102 +495,112 @@ function draw() {
                 forestCharged = false;
             }
 
-            if (dead) {
-                if (dayCount === 14 && showNoon) {
-                    showCamp = false;
-                    showBeach = false;
-                    showForest = false;
-                    showIsland = false;
-                    noStroke();
-                    fill(0);
-                    rect(0, 0, width, height);
+            // if on day 14 at noon player is not dead, they win
+            if (dayCount === 14 && showNoon && !dead) {
+                won = true;
+            }
+            if (won) {
+                showCamp = false;
+                showBeach = false;
+                showForest = false;
+                showIsland = false;
+                noStroke();
+                fill(0);
+                rect(0, 0, width, height);
+                fill(255);
+                textAlign(CENTER, CENTER);
+                textSize(50);
+
+                // win message
+                text("YOU WIN!", width / 2 + 20, height / 3);
+                textSize(40);
+                text("Congratulations! You survived!", width / 2 + 20, height / 3 + 100);
+                text("Day: 14", width / 2 + 20, height / 2 + 90);
+                textSize(30);
+
+                //NPCs alive or dead
+                if (jessicaDied) {
                     fill(255);
-                    textAlign(CENTER, CENTER);
-                    textSize(50);
-                    text("YOU WIN!", width / 2 + 20, height / 3);
-                    textSize(40);
-                    text("Congratulations! You survived!", width / 2 + 20, height / 3 + 100);
-                    text("Day: 14", width / 2 + 20, height / 2 + 90);
-                    textSize(30);
-                    if (jessicaDied) {
-                        fill(255);
-                        text("Jessica status: dead", width / 2 + 60, height / 2 + 170);
-                        fill(255, 0, 0);
-                        circle(width / 2 - 130, height / 2 + 170, 20);
-                    }
-                    else if (!jessicaDied) {
-                        fill(255);
-                        text("Jessica status: Alive", width / 2 + 60, height / 2 + 170);
-                        fill(0, 255, 0);
-                        circle(width / 2 - 130, height / 2 + 170, 20);
-
-                    }
-
-                    if (kevinDied) {
-                        fill(255);
-                        text("Kevin status: dead", width / 2 + 53, height / 2 + 220);
-                        fill(255, 0, 0);
-                        circle(width / 2 - 130, height / 2 + 220, 20);
-                    }
-                    else if (!kevinDied) {
-                        fill(255);
-                        text("Kevin status: Alive", width / 2 + 53, height / 2 + 220);
-                        fill(0, 255, 0);
-                        circle(width / 2 - 130, height / 2 + 220, 20);
-                    }
+                    text("Jessica status: dead", width / 2 + 60, height / 2 + 170);
+                    fill(255, 0, 0);
+                    circle(width / 2 - 130, height / 2 + 170, 20);
                 }
-                else {
-                    showCamp = false;
-                    showBeach = false;
-                    showForest = false;
-                    showIsland = false;
-                    noStroke();
-                    fill(0);
-                    rect(0, 0, width, height);
+                else if (!jessicaDied) {
                     fill(255);
-                    textAlign(CENTER, CENTER);
-                    textSize(50);
-                    text("GAME OVER", width / 2 + 20, height / 3);
-                    textSize(40);
-                    if (energyLevel === 0) {
-                        text("You died from lack of sleep", width / 2 + 20, height / 3 + 100);
-                    }
-                    if (hungerLevel === 0) {
-                        text("You died from hunger", width / 2 + 20, height / 3 + 100);
-                    }
-                    if (thirstLevel === 0) {
-                        text("You died from dehydration", width / 2 + 20, height / 3 + 100);
-                    }
-                    text("Day " + dayCount, width / 2 + 20, height / 2 + 90);
+                    text("Jessica status: Alive", width / 2 + 60, height / 2 + 170);
+                    fill(0, 255, 0);
+                    circle(width / 2 - 130, height / 2 + 170, 20);
 
-                    textSize(30);
-                    if (jessicaDied) {
-                        fill(255);
-                        text("Jessica status: dead", width / 2 + 60, height / 2 + 170);
-                        fill(255, 0, 0);
-                        circle(width / 2 - 130, height / 2 + 170, 20);
-                    }
-                    else if (!jessicaDied) {
-                        fill(255);
-                        text("Jessica status: Alive", width / 2 + 60, height / 2 + 170);
-                        fill(0, 255, 0);
-                        circle(width / 2 - 130, height / 2 + 170, 20);
+                }
 
-                    }
+                if (kevinDied) {
+                    fill(255);
+                    text("Kevin status: dead", width / 2 + 53, height / 2 + 220);
+                    fill(255, 0, 0);
+                    circle(width / 2 - 130, height / 2 + 220, 20);
+                }
+                else if (!kevinDied) {
+                    fill(255);
+                    text("Kevin status: Alive", width / 2 + 53, height / 2 + 220);
+                    fill(0, 255, 0);
+                    circle(width / 2 - 130, height / 2 + 220, 20);
+                }
+            }
 
-                    if (kevinDied) {
-                        fill(255);
-                        text("Kevin status: dead", width / 2 + 53, height / 2 + 220);
-                        fill(255, 0, 0);
-                        circle(width / 2 - 130, height / 2 + 220, 20);
-                    }
-                    else if (!kevinDied) {
-                        fill(255);
-                        text("Kevin status: Alive", width / 2 + 53, height / 2 + 220);
-                        fill(0, 255, 0);
-                        circle(width / 2 - 130, height / 2 + 220, 20);
-                    }
+            //if player is dead
+            if (dead) {
+                showCamp = false;
+                showBeach = false;
+                showForest = false;
+                showIsland = false;
+                noStroke();
+                fill(0);
+                rect(0, 0, width, height);
+                fill(255);
+                textAlign(CENTER, CENTER);
+                textSize(50);
 
+                // lose message
+                text("GAME OVER", width / 2 + 20, height / 3);
+                textSize(40);
+
+                // what player died from
+                if (energyLevel === 0) {
+                    text("You died from lack of sleep", width / 2 + 20, height / 3 + 100);
+                }
+                if (hungerLevel === 0) {
+                    text("You died from hunger", width / 2 + 20, height / 3 + 100);
+                }
+                if (thirstLevel === 0) {
+                    text("You died from dehydration", width / 2 + 20, height / 3 + 100);
+                }
+                text("Day " + dayCount, width / 2 + 20, height / 2 + 90);
+
+                // NPCs alive or dead
+                textSize(30);
+                if (jessicaDied) {
+                    fill(255);
+                    text("Jessica status: dead", width / 2 + 60, height / 2 + 170);
+                    fill(255, 0, 0);
+                    circle(width / 2 - 130, height / 2 + 170, 20);
+                }
+                else if (!jessicaDied) {
+                    fill(255);
+                    text("Jessica status: Alive", width / 2 + 60, height / 2 + 170);
+                    fill(0, 255, 0);
+                    circle(width / 2 - 130, height / 2 + 170, 20);
+                }
+                if (kevinDied) {
+                    fill(255);
+                    text("Kevin status: dead", width / 2 + 53, height / 2 + 220);
+                    fill(255, 0, 0);
+                    circle(width / 2 - 130, height / 2 + 220, 20);
+                }
+                else if (!kevinDied) {
+                    fill(255);
+                    text("Kevin status: Alive", width / 2 + 53, height / 2 + 220);
+                    fill(0, 255, 0);
+                    circle(width / 2 - 130, height / 2 + 220, 20);
                 }
             }
         }
@@ -584,8 +614,10 @@ function mousePressed() {
             mouseX >= width / 2 - 30 && mouseX <= width / 2 + 170 &&
             mouseY >= height / 2 && mouseY <= height / 2 + 50;
         if (clickedStartButton) {
+            userStartAudio();
             started = true;
         }
+        return;
     }
     //control over opening and closing the menus
     menuMousePressed();
