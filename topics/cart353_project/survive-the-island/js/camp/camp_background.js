@@ -65,8 +65,15 @@ function campBackgroundDraw() {
             checkFireRepurchase++;
             showFire = false;
             flames = [];
+            if (fireCracklingSound.isPlaying()) {
+                fireCracklingSound.stop();
+            }
         }
         else if (showFire) {
+            if (!fireCracklingSound.isPlaying()) {
+                fireCracklingSound.setVolume(0.3);
+                fireCracklingSound.loop();
+            }
             floorGlow(width / 2 + 20, height - 190);
             drawFire(width / 2 + 20, height - 200);
             drawCampfire(width / 2 + 20, height - 195);
@@ -98,6 +105,51 @@ function campBackgroundDraw() {
     }
     if (showKevinDeadSign) {
         kevinDeadSign();
+    }
+}
+
+function campSounds() {
+    if (showCamp) {
+        if (showNoon || showAfternoon || showSunset || showDawn || showSunrise || showMorning) {
+            if (!dayForestSound.isPlaying()) {
+                dayForestSound.setVolume(0.1);
+                dayForestSound.loop();
+            }
+        }
+        else {
+            if (dayForestSound.isPlaying()) {
+                dayForestSound.stop();
+            }
+        }
+        if (!softWindSound.isPlaying()) {
+            softWindSound.setVolume(0.5);
+            softWindSound.loop();
+        }
+        if (showDusk || showNight || nightTime || showPostNight) {
+            if (!nightForestSound.isPlaying()) {
+                nightForestSound.setVolume(1);
+                nightForestSound.loop();
+            }
+        }
+        else {
+            if (nightForestSound.isPlaying()) {
+                nightForestSound.stop();
+            }
+        }
+    }
+    else if (!showCamp) {
+        if (dayForestSound.isPlaying()) {
+            dayForestSound.stop();
+        }
+        if (nightForestSound.isPlaying()) {
+            nightForestSound.stop();
+        }
+        if (softWindSound.isPlaying()) {
+            softWindSound.stop();
+        }
+        if (fireCracklingSound.isPlaying()) {
+            fireCracklingSound.stop();
+        }
     }
 }
 

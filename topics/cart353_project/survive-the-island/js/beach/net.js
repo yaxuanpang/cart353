@@ -122,10 +122,16 @@ function netMousePressed() {
     }
 
     if (showBeach && showNetMenu && mouseX <= 1497 && mouseX >= 1367 && mouseY <= 330 && mouseY >= 130 && !isSleeping) {
-
+        if (!clickSound.isPlaying()) {
+            clickSound.setVolume(0.3);
+            clickSound.play();
+        }
         if (!bagPlaced) {
             bagPlaced = true;
             netLeftCount--;
+            if (netSound.isPlaying()) {
+                netSound.stop();
+            }
         }
 
         if (netLeftCount < 0) {

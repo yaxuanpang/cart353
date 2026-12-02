@@ -25,6 +25,33 @@ function beachBackgroundDraw() {
     }
 }
 
+function beachSounds() {
+    if (showBeach) {
+        if (!waveSound.isPlaying()) {
+            waveSound.setVolume(0.3);
+            waveSound.loop();
+        }
+        if (!underwaterSound.isPlaying()) {
+            underwaterSound.setVolume(0.2);
+            underwaterSound.loop();
+        }
+    }
+    else if (!showBeach) {
+        if (waveSound.isPlaying()) {
+            waveSound.stop();
+        }
+        if (underwaterSound.isPlaying()) {
+            underwaterSound.stop();
+        }
+        if (bucketSound.isPlaying()) {
+            bucketSound.stop();
+        }
+        if (netSound.isPlaying()) {
+            netSound.stop();
+        }
+    }
+}
+
 function drawBeach() {
     push();
     noStroke();

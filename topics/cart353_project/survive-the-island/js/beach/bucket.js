@@ -36,6 +36,10 @@ function bucketDip() {
     bucketY += bucketSpeed;
     if (bucketY >= 30) {
         bucketSpeed = -5;
+        if (!bucketSound.isPlaying()) {
+            bucketSound.setVolume(0.3);
+            bucketSound.play();
+        }
     }
 
     if (bucketY <= -120) {

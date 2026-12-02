@@ -168,11 +168,11 @@ function drawDayCycle() {
             removeResource = false;
 
             jessicaTookFish = jessicaTookFish - 5;
-            jessicaTookWood = jessicaTookWood - 6;
+            jessicaTookWood = jessicaTookWood - 1;
             jessicaTookWater = jessicaTookWater - 3;
 
             kevinTookFish = kevinTookFish - 5;
-            kevinTookWood = kevinTookWood - 3;
+            kevinTookWood = kevinTookWood - 1;
             kevinTookWater = kevinTookWater - 6;
 
         }

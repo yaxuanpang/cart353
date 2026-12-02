@@ -47,6 +47,22 @@ function weatherCycle() {
         }
         else {
             showRain = true;
+            if (!rainSound.isPlaying()) {
+                rainSound.setVolume(0.2);
+                rainSound.loop();
+            }
+            if (!softRainSound.isPlaying()) {
+                softRainSound.setVolume(0.4);
+                softRainSound.loop();
+            }
+            if (!showRain) {
+                if (rainSound.isPlaying()) {
+                    rainSound.stop();
+                }
+                if (softRainSound.isPlaying()) {
+                    softRainSound.stop();
+                }
+            }
             if (millis() - addWaterTimer > 2000) {
                 addWaterTimer = millis();
                 potCollectedWater = potCollectedWater + 1;
@@ -67,6 +83,10 @@ function weatherCycle() {
     }
     else if (weatherState === 'WINDY') {
         showWind = true;
+        if (!harshWindSound.isPlaying()) {
+            harshWindSound.setVolume(0.2);
+            harshWindSound.loop();
+        }
         if (millis() - windTimer > 50000) { // every 50 seconds it takes out a random amount again (3 times a day)
             windTimer = millis();
             if (!removeResource) {

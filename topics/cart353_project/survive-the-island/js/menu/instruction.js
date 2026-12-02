@@ -50,7 +50,12 @@ function instructionCampText() {
     text("beach shortcut (b)", 495, 325);
     text("forest shortcut (f)", 620, 325);
     text("- Click on the cooked and boiled icons to eat and drink", 370, 355);
-    text("- Click on 'J' or 'K' to trade with Jessica or Kevin", 370, 385);
+    text("- Click on 'J' or 'K' to trade with Jessica     or Kevin", 370, 385);
+    fill(255, 204, 20);
+    circle(620, 385, 10);
+    fill(188, 20, 255);
+    circle(690, 385, 10);
+
 }
 
 function instructionBeachText() {
@@ -58,10 +63,11 @@ function instructionBeachText() {
     textSize(14);
     noStroke();
     fill(255);
-    text("BEACH", 790, 145);
-    text("- Click on the net and hover over the fishes, then click again", 760, 165);
-    text("to catch them in the net", 767, 185);
-    text("- Click on 'w' to collect water from the ocean", 760, 215);
+    text("BEACH", 790, 115);
+    text("- Click on the net and hover over the fishes, then click again", 760, 135);
+    text("to catch them in the net", 767, 155);
+    text("- Click on 'w' to collect water from the ocean", 760, 185);
+    text("- You can only use resources from your personal stash", 760, 215);
 }
 
 function instructionForestText() {
@@ -69,8 +75,15 @@ function instructionForestText() {
     textSize(14);
     noStroke();
     fill(255);
-    text("FOREST", 790, 285);
-    text("- Press on the mouse to pick up the axe to cut trees", 760, 305);
-    text("(3 cuts for 1 wood)", 767, 325);
-    text("- Click on 'w' to collect water from the ocean", 760, 355);
+    text("FOREST", 790, 275);
+    text("- Press on the mouse to pick up the axe to cut trees", 760, 295);
+    text("(3 cuts for 1 wood)", 767, 315);
+    text("- If you are out of coins, you cannot leave camp", 760, 345);
+    text("(except when sleeping)", 767, 365);
+
+    fill(0, 255, 0);
+    text("-                Survive until you get rescued", 760, 395);
+
+    textSize(18);
+    text("GOAL:", 770, 395);
 }

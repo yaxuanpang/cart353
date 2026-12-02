@@ -173,10 +173,10 @@ function drawResourceCollectedMenu(menu) {
         textSize(16);
         //fill(84, 37, 4);
         fill(255);
-        textAlign(CENTER);
+        textAlign(CENTER, CENTER);
         text("Resources Collected", menu.x + 105, menu.y + 30);
         textSize(18);
-        text("<", menu.closeButton.x + 15, menu.closeButton.y + 30);
+        text("<", menu.closeButton.x + 15, menu.closeButton.y + 25);
 
         drawFishIcon(menu.x + 40, menu.y + 80, 0.9, 0);
         drawLog(menu.x + 50, menu.y + 165, 60, 20, 0);
@@ -204,11 +204,11 @@ function drawResourceCollectedMenu(menu) {
         strokeWeight(3);
         rect(collectedResourcesMenu.openButton.x, collectedResourcesMenu.openButton.y, collectedResourcesMenu.openButton.w, collectedResourcesMenu.openButton.h, collectedResourcesMenu.openButton.cornerRadius);
         noStroke();
-        textAlign(CENTER);
+        textAlign(CENTER, CENTER);
         textSize(18);
         //fill(84, 37, 4);
         fill(255);
-        text(">", collectedResourcesMenu.openButton.x + 15, collectedResourcesMenu.openButton.y + 30);
+        text(">", collectedResourcesMenu.openButton.x + 15, collectedResourcesMenu.openButton.y + 25);
     }
     pop();
 }
@@ -237,9 +237,9 @@ function drawMainResourceMenu(menu) {
 
         textSize(18);
         noStroke();
-        textAlign(CENTER);
+        textAlign(CENTER, CENTER);
         fill(255);
-        text("^", mainResourceMenu.x + mainResourceMenu.w / 2 + 20, 586);
+        text("^", mainResourceMenu.x + mainResourceMenu.w / 2 + 20, 580);
 
         if (fishCooked) {
             drawCookedFishIcon(menu.x + 950, menu.y + 50, 0.9, 0);
@@ -284,10 +284,10 @@ function drawMainResourceMenu(menu) {
         strokeWeight(3);
         rect(mainResourceMenu.x + mainResourceMenu.w / 2, 717, 40, 30, 3);
         noStroke();
-        textAlign(CENTER);
+        textAlign(CENTER, CENTER);
         textSize(18);
         fill(255);
-        text("^", mainResourceMenu.x + mainResourceMenu.w / 2 + 20, 743);
+        text("^", mainResourceMenu.x + mainResourceMenu.w / 2 + 20, 737);
         showIslandButton = false;
     }
     pop();
@@ -384,9 +384,9 @@ function drawInstructionButton() {
 
     noStroke();
     fill(255);
-    textAlign(CENTER);
+    textAlign(CENTER, CENTER);
     textSize(25);
-    text("i", 15, 30);
+    text("i", 15, 20);
 }
 
 function menuMousePressed() {
@@ -406,6 +406,10 @@ function menuMousePressed() {
             mouseY >= btn.y && mouseY <= btn.y + btn.h) {
             showCollectedResourcesMenu = false;
             showAxe = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
     else if (!showCollectedResourcesMenu) {
@@ -413,6 +417,10 @@ function menuMousePressed() {
             mouseY >= 375 && mouseY <= 375 + 50) {
             showCollectedResourcesMenu = true;
             showAxe = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
 
@@ -422,6 +430,10 @@ function menuMousePressed() {
             mouseY >= btn.y && mouseY <= btn.y + btn.h) {
             showGoldCoinsMenu = false;
             showAxe = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
     else if (!showGoldCoinsMenu) {
@@ -429,6 +441,10 @@ function menuMousePressed() {
             mouseY >= 503 && mouseY <= 503 + 60) {
             showGoldCoinsMenu = true;
             showAxe = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
 
@@ -437,12 +453,20 @@ function menuMousePressed() {
             mouseY >= 590 - 40 && mouseY <= 630 + 40) {
             showMainResourceMenu = false;
             showAxe = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
     else if (!showMainResourceMenu) {
         if (mouseX >= mainResourceMenu.x + mainResourceMenu.w / 2 && mouseX <= mainResourceMenu.x + mainResourceMenu.w / 2 + 40 && mouseY >= 717 && mouseY <= 717 + 30) {
             showMainResourceMenu = true;
             showAxe = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
 
@@ -451,17 +475,29 @@ function menuMousePressed() {
         if (mouseX >= btn.x && mouseX <= btn.x + btn.w &&
             mouseY >= btn.y && mouseY <= btn.y + btn.h) {
             showNetMenu = false;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
     else if (!showNetMenu) {
         if (mouseX >= netMenu.openButton.x && mouseX <= netMenu.openButton.x + 30 &&
             mouseY >= netMenu.openButton.y && mouseY <= netMenu.openButton.y + 50) {
             showNetMenu = true;
+            if (!clickSound.isPlaying()) {
+                clickSound.setVolume(0.3);
+                clickSound.play();
+            }
         }
     }
 
     if (instructionClicked) {
         showInstruction = !showInstruction;
+        if (!clickSound.isPlaying()) {
+            clickSound.setVolume(0.3);
+            clickSound.play();
+        }
     }
 }
 

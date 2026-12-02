@@ -200,6 +200,10 @@ function potMousePressed() {
                 showTakeOutPotSign = false;
                 potCollected = true;
                 convertCollectedToPot();
+                if (!thudSound.isPlaying()) {
+                    thudSound.setVolume(0.7);
+                    thudSound.play();
+                }
             }
         }
         if (showTakeOutPotSign && clickedTakeOutPotButton) {
@@ -218,6 +222,10 @@ function potMousePressed() {
                 potCollected = true;
                 potTaken = true;
                 convertPotToTaken();
+                if (!thudSound.isPlaying()) {
+                    thudSound.setVolume(0.3);
+                    thudSound.play();
+                }
             }
             if (hasResources && !clickedTakeOut20) {
                 takeOutLow = false;
@@ -232,6 +240,10 @@ function potMousePressed() {
                 potCollected = true;
                 potTaken = true;
                 convertPotToTaken();
+                if (!thudSound.isPlaying()) {
+                    thudSound.setVolume(0.3);
+                    thudSound.play();
+                }
             }
             if (hasResources && !clickedTakeOut50) {
                 takeOutMed = false;
@@ -246,6 +258,10 @@ function potMousePressed() {
                 potCollected = true;
                 potTaken = true;
                 convertPotToTaken();
+                if (!thudSound.isPlaying()) {
+                    thudSound.setVolume(0.3);
+                    thudSound.play();
+                }
             }
             if (hasResources && !clickedTakeOut100) {
                 takeOutHigh = false;

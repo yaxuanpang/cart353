@@ -86,6 +86,51 @@ function forestBackgroundDraw() {
     syncTreesWithWood();
 }
 
+function forestSounds() {
+    if (showForest) {
+        if (showNoon || showAfternoon || showSunset || showDawn || showSunrise || showMorning) {
+            if (!dayTreeSound.isPlaying()) {
+                dayTreeSound.setVolume(0.2);
+                dayTreeSound.loop();
+            }
+        }
+        else {
+            if (dayTreeSound.isPlaying()) {
+                dayTreeSound.stop();
+            }
+        }
+        if (!rustleSound.isPlaying()) {
+            rustleSound.setVolume(0.8);
+            rustleSound.loop();
+        }
+        if (showDusk || showNight || nightTime || showPostNight) {
+            if (!nightTreeSound.isPlaying()) {
+                nightTreeSound.setVolume(1.2);
+                nightTreeSound.loop();
+            }
+        }
+        else {
+            if (nightTreeSound.isPlaying()) {
+                nightTreeSound.stop();
+            }
+        }
+    }
+    else if (!showForest) {
+        if (dayTreeSound.isPlaying()) {
+            dayTreeSound.stop();
+        }
+        if (nightTreeSound.isPlaying()) {
+            nightTreeSound.stop();
+        }
+        if (rustleSound.isPlaying()) {
+            rustleSound.stop();
+        }
+        if (hitSound.isPlaying()) {
+            hitSound.stop();
+        }
+    }
+}
+
 function syncTreesWithWood() {
     let treesDown = floor(totalWoodCount / 4);
     while (treesChopped < treesDown) {
@@ -132,6 +177,10 @@ function drawAxeMove() {
         }
         else {
             showAxe = true;
+            if (!hitSound.isPlaying()) {
+                hitSound.setVolume(0.05);
+                hitSound.play();
+            }
         }
     }
 

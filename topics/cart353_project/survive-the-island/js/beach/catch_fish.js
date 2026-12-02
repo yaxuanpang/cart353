@@ -29,6 +29,10 @@ function catchFish() {
 
             if (b.isAdult()) {
                 caught++; // if the fish is an adult it counts for one fish
+                if (!netSound.isPlaying()) {
+                    netSound.setVolume(0.3);
+                    netSound.play();
+                }
             }
         }
     }
@@ -43,6 +47,10 @@ function catchFish() {
                 caught += 2; // if the salmon is an adult, it counts for 2 fishes
             } else {
                 caught++; // if the salmon is not an adult, it counts for 1
+                if (!netSound.isPlaying()) {
+                    netSound.setVolume(0.3);
+                    netSound.play();
+                }
             }
         }
     }

@@ -6,7 +6,7 @@ let sinkSpeed = 5;
 let islandX = 1800;
 let islandSpeed = 3;
 
-let bakcgroundX = 300
+let backgroundX = 300;
 
 let waveSpeed = 23;
 
@@ -125,9 +125,9 @@ function islandSide() {
 
 function drawStartSun() {
     push();
-    translate(bakcgroundX, 0);
-    if (bakcgroundX > 0) {
-        bakcgroundX -= islandSpeed;
+    translate(backgroundX, 0);
+    if (backgroundX > 0) {
+        backgroundX -= islandSpeed;
     }
     noStroke();
     fill(252, 213, 121, 30);
@@ -175,6 +175,9 @@ function transitionWaves() {
         }
 
         if (wave5Y <= -30) {
+            if (waterSound.isPlaying()) {
+                waterSound.stop();
+            }
             noonTimer = millis();
             gameStart = false;
         }

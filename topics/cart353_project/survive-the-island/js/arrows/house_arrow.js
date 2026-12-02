@@ -150,6 +150,10 @@ function houseMousePressed() {
             kevinTookWood -= 20;
             showHouse = true;
             showPayHouseSign = false;
+            if (!thudSound.isPlaying()) {
+                thudSound.setVolume(0.5);
+                thudSound.play();
+            }
             return;
         }
         showPayHouseSign = clickedHouseArrow;

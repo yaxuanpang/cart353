@@ -116,6 +116,10 @@ function fireMousePressed() {
                 showFire = false;
                 showPayFireSign = false;
             } else if (clickedPurchaseFireButton && woodTaken >= 3) {
+                if (!startFireSound.isPlaying()) {
+                    startFireSound.setVolume(0.2);
+                    startFireSound.play();
+                }
                 woodTaken = woodTaken - 3;
                 firePurchased = true;
                 fireTimer = millis();
