@@ -48,3 +48,10 @@ https://www.rapala.ca/ca_en/blog/fish-points-for-more-bass
 https://www.quora.com/Is-there-more-fish-in-the-middle-of-the-ocean-or-close-to-the-coasts-Are-species-identical-or-different-regarding-the-place-they-live-in
 Fish go where nutrient goes and nutrient goes where the wind goes → closer to shore, slops, beaches
 
+sources for the code
+https://www.w3schools.com/js/js_random.asp
+https://natureofcode.com/particles/
+https://natureofcode.com/autonomous-agents/
+https://natureofcode.com/genetic-algorithms/
+
+
